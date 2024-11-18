@@ -1,93 +1,114 @@
-# Community Computer Vision Toolkit
+# CCVT - Community Computer Vision Toolkit
+CCVT is an integration of open-source tools for computer vision projects. Designed to streamline workflows, CCVT brings together FiftyOne for dataset management, CVAT for labeling, and MLflow for model monitoring—all and whatever model training tools you'd like in a convenient Docker Compose setup.
+
+By simplifying setup and integration, CCVT enables you to easily fine-tune models tailored to for your specific project needs. We invite contributions to improve this toolkit and to collectively develop better base models that can serve as a stronger starting point for all our efforts. Together, we can build a more robust community resource for advancing computer vision. If you find this toolkit useful, please give it a star to help convince our leadership to maintain it.
+
+**Disclaimer:**  
+CCVT is provided as-is, without any warranty or guarantee. While the toolkit integrates and facilitates the use of powerful open-source tools, users should validate it for their own requirements and use it at their own risk.  
+
+All included components—**FiftyOne**, **CVAT**, and **MLflow**—retain their original licenses. Please review their respective licenses to ensure compliance:  
+- [FiftyOne License](https://github.com/voxel51/fiftyone/blob/main/LICENSE)  
+- [CVAT License](https://github.com/openvinotoolkit/cvat/blob/develop/LICENSE)  
+- [MLflow License](https://github.com/mlflow/mlflow/blob/master/LICENSE)  
+
+By using this toolkit, you acknowledge and agree to the terms of these licenses.  
 
 
+## Prerequisites
+Before you begin, ensure the following software is installed on your system:
+- **Docker**: [Install Docker](https://docs.docker.com/get-docker/)
+- **Docker Compose**: [Install Docker Compose](https://docs.docker.com/compose/install/)
 
-## Getting started
+## Setup
+1. Clone the Repository
+   Start by cloning the repository to your local machine:
+   ```bash
+   git clone https://sync.git.mil/ai2c/robotics-and-autonomous-systems/tactical-machine-learning/CCVT.git
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+   cd CCVT
+   ```
+2. Update the `.env` File
+The `.env` file contains configuration settings required for the toolkit. Specifically, this seeds a superuser account in the local CVAT and provdies those credentials to fiftyOne to integrate the two applications. Open the `.env` file in a text editor and update the following values:
+   ```bash
+   # Superuser credentials for CVAT
+   DJANGO_SUPERUSER_USERNAME=your_username
+   DJANGO_SUPERUSER_EMAIL=your_email@example.com
+   DJANGO_SUPERUSER_PASSWORD=your_secure_password
+   ```
+3. (Optional) Create a Virtual Environment for Jupyter Notebooks
+If you plan to use Jupyter Notebooks (`.ipynb` files) for data manipulation, it’s a good practice to set up a Python virtual environment:
+   ```bash
+   # Create and activate the virtual environment:
+   python3 -m venv venv
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+   # Linux/macOS
+   source venv/bin/activate
 
-## Add your files
+   # Windows
+   .\venv\Scripts\activate
+   ```
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
 
+## Using the Toolkit
+Once the repository is set up and the `.env` file is updated, build and start the toolkit with the following command from the base directory:
+```bash
+docker compose -f docker-compose.yml -f components/serverless/docker-compose.serverless.yml -f docker-compose.override.yml up -d
 ```
-cd existing_repo
-git remote add origin https://sync.git.mil/ai2c/robotics-and-autonomous-systems/tactical-machine-learning/community-computer-vision-toolkit.git
-git branch -M main
-git push -uf origin main
+---
+### Localhost Ports for Applications
+After starting the toolkit, you can access the following applications on your local machine:
+
+- **FiftyOne Dataset Manager**: Accessible at `http://localhost:5151`
+- **CVAT Annotation Tool**: Accessible at `http://localhost:8080`
+- **CVAT Nuclio Dashboard**: Accessible at `http://localhost:8090`
+- **MLFlow Dashboard**: Accessible at `http://localhost:5000`
+---
+### Stopping the Toolkit
+Stop the toolkit using the command below. Stopping via docker desktop can be unpredictable.
+```bash
+docker compose -f docker-compose.yml -f components/serverless/docker-compose.serverless.yml -f docker-compose.override.yml down
 ```
+---
+### Adding Data to FiftyOne
+To add data to the toolkit’s FiftyOne instance, follow these steps:
+1. **Place the Dataset in the Shared Directory**
+   - Copy your dataset (images, videos, etc.) into the shared datasets directory. By default, this directory is located at:
+     ```
+     /datasets
+     ```
+   - Ensure the dataset is organized appropriately for import: https://docs.voxel51.com/user_guide/dataset_creation/datasets.html
 
-## Integrate with your tools
+2. **Update the `fiftyone-init.sh` Script**
+     ```bash
+     # Load datasets into app, type must be a one defined in https://docs.voxel51.com/user_guide/dataset_creation/datasets.html
+    fiftyone datasets create --name Data --dataset-dir datasets/img_dir --type "fiftyone.types.ImageDirectory"
+     ```
+3. **Restart the Toolkit**
+   - After updating the script, restart the FiftyOne container to ensure the dataset is imported:
+     ```bash
+     docker compose restart fiftyone
+     ```
+---
+### Starting CVAT AI features
+You must deploy a model as a nuclio function in order for CVAT to use it. Examples for several model types are located in the serverless directory. These models can be run on cpu or GPU but note that GPU setups are more resource intesive and may require additional configuration of your system to support. Please refer to the [CVAT documentation](https://docs.cvat.ai/docs/administration/advanced/installation_automatic_annotation/) for addtional info.<br>
 
-- [ ] [Set up project integrations](https://web.git.mil/ai2c/robotics-and-autonomous-systems/tactical-machine-learning/community-computer-vision-toolkit/-/settings/integrations)
+> [!IMPORTANT]
+> You must install the nuclio command line to use the provided deployment helper scripts as outlined in the [CVAT docs](https://docs.cvat.ai/docs/administration/advanced/installation_automatic_annotation/).
 
-## Collaborate with your team
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+```bash
+### Example on how to deploy functions to CVAT. 
+# navigate to CVAT serverless directory
+cd components/serverless
 
-## Test and Deploy
+# make the provided deployment scripts executable
+chmod +x deploy_cpu.sh deploy_gpu.sh
 
-Use the built-in continuous integration in GitLab.
+# deploy a function to cpu or gpu. Note that the path structure is important for the scripts in the form of {model-type}/{author}/{model}.
+./deploy_cpu.sh onnx/WongKinYiu/yolov7
+./deploy_gpu.sh onnx/WongKinYiu/yolov7
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+# deploy all all available functions to cpu or gpu
+./deploy_cpu.sh 
+./deploy_gpu.sh 
+```
