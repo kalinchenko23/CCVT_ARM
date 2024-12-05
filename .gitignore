@@ -1,5 +1,7 @@
 venv/
 .env
 datasets/
+db/
 mlflow/
 models/
+.ipynb*
