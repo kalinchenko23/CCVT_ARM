@@ -8,8 +8,8 @@ ENV FIFTYONE_MODEL_ZOO_DIR=/fiftyone/models \
     FIFTYONE_DATABASE_DIR=/shared/db \
     FIFTYONE_DEFAULT_DATASET_DIR=/shared/datasets
 
-# Install Jupyter Notebook
-RUN  pip install --upgrade pip && pip install jupyter
+# Install packages
+RUN  pip install --upgrade pip && pip install jupyter torch torchvision umap-learn
 
 # Install the required plugins
 RUN PLUGINS="@voxel51/annotation @voxel51/brain @voxel51/io @voxel51/plugins @voxel51/utils" && \
@@ -23,7 +23,8 @@ RUN PLUGINS="@voxel51/annotation @voxel51/brain @voxel51/io @voxel51/plugins @vo
 EXPOSE 5151 8888
 
 # Start both processes in the same container
-# CMD  & jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root --NotebookApp.token='' --NotebookApp.password=''  --notebook-dir=/shared"]
-# CMD ["sh", "-c", "python .fiftyone-venv/lib/python3.11/site-packages/fiftyone/server/main.py --port 5151"]
-CMD ["sh", "-c", "jupyter notebook --no-browser --allow-root --ip=0.0.0.0 --port=8888 --NotebookApp.token='' --NotebookApp.password='' /shared/model_training.ipynb & \
+CMD ["sh", "-c", "jupyter notebook --no-browser --allow-root --ip=0.0.0.0 --port=8888 --NotebookApp.token='' --NotebookApp.password='' /shared & \
     python .fiftyone-venv/lib/python3.11/site-packages/fiftyone/server/main.py --port 5151"]
+
+
+# docker run --gpus=all -v ./shared:/shared -p 5151:5151 -p 8888:8888 custom-fiftyone

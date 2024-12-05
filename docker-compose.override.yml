@@ -8,7 +8,6 @@ services:
       - DJANGO_SUPERUSER_USERNAME=${DJANGO_SUPERUSER_USERNAME}
       - DJANGO_SUPERUSER_EMAIL=${DJANGO_SUPERUSER_EMAIL}
       - DJANGO_SUPERUSER_PASSWORD=${DJANGO_SUPERUSER_PASSWORD}
-
     entrypoint: >
       /bin/sh -c "
       ./wait-for-it.sh cvat_server:8080 --timeout=60 --strict &&
@@ -20,26 +19,31 @@ services:
     restart: "no"  # One-time service, no need to restart
 
   fiftyone:
-    image: voxel51/fiftyone:latest
+    build:  
+      context: .
+      dockerfile: Dockerfile  
     container_name: fiftyone-app
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1  # Adjust as needed for the number of GPUs, or use all
+              capabilities: [gpu]
     ports:
-      - "5151:5151"
+      - "5151:5151"  # FiftyOne port
+      - "8888:8888"  # Jupyter Notebook port
     volumes:
-      - ./datasets:/datasets # mount shared dataset directory
-      - ./fiftyone-init.sh:/fiftyone-init.sh 
-      - fiftyone:/fiftyone # persist fiftyone
-      - fiftyone_cache:/root/.cache # persist the pip cache
+      - ./shared:/shared  # Mount shared dataset directory
     networks:
       - cvat
     environment:
       - FIFTYONE_DB_NAME=fiftyone
-      - FIFTYONE_DB_PORT=27017  # You can adjust these if you want to use a custom MongoDB
       - FIFTYONE_CVAT_URL=http://cvat-server:8080 
       - FIFTYONE_CVAT_USERNAME=${DJANGO_SUPERUSER_USERNAME}
       - FIFTYONE_CVAT_PASSWORD=${DJANGO_SUPERUSER_PASSWORD}
       - FIFTYONE_ANNOTATION_DEFAULT_BACKEND=cvat
-    command: /bin/bash /fiftyone-init.sh  # Run the init script on startup
-    working_dir: /  # Set the working directory to root
+    restart: unless-stopped  
 
   mlflow:
     image: ghcr.io/mlflow/mlflow:latest  # Official MLflow Docker image
@@ -53,6 +57,5 @@ services:
     networks:
       - cvat 
 
-volumes:
-  fiftyone:
-  fiftyone_cache:
+networks:
+  cvat:
