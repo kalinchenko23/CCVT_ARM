@@ -1,5 +1,5 @@
 venv/
 .env
-datasets/
 mlflow/
 models/
+shared/

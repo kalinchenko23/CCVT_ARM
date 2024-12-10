@@ -1,7 +1,7 @@
 # CCVT - Community Computer Vision Toolkit
-CCVT is an integration of open-source tools for computer vision projects. Designed to streamline workflows, CCVT brings together FiftyOne for dataset management, CVAT for labeling, and MLflow for model monitoring—all and whatever model training tools you'd like in a convenient Docker Compose setup.
+CCVT is a docker based integration of open-source tools intended to accelrate computer vision projects. This toolkit enables you easily explore and refine your datasets and use them to rapidly retrain your AI models. CCVT works entirely on your local machine once setup, giving you the ability to support model fine tuning in field environments. 
 
-By simplifying setup and integration, CCVT enables you to easily fine-tune models tailored to for your specific project needs. We invite contributions to improve this toolkit and to collectively develop better base models that can serve as a stronger starting point for all our efforts. Together, we can build a more robust community resource for advancing computer vision. If you find this toolkit useful, please give it a star to help convince our leadership to maintain it.
+We invite contributions to improve this toolkit and to collectively develop better base models that can serve as a stronger starting point for all our efforts. Together, we can build a more robust community resource for advancing computer vision. If you find this toolkit useful, please give it a star to help convince our leadership to maintain it.
 
 **Disclaimer:**  
 CCVT is provided as-is, without any warranty or guarantee. While the toolkit integrates and facilitates the use of powerful open-source tools, users should validate it for their own requirements and use it at their own risk.  
@@ -35,29 +35,18 @@ The `.env` file contains configuration settings required for the toolkit. Specif
    DJANGO_SUPERUSER_EMAIL=your_email@example.com
    DJANGO_SUPERUSER_PASSWORD=your_secure_password
    ```
-3. (Optional) Create a Virtual Environment for Jupyter Notebooks
-If you plan to use Jupyter Notebooks (`.ipynb` files) for data manipulation, it’s a good practice to set up a Python virtual environment:
-   ```bash
-   # Create and activate the virtual environment:
-   python3 -m venv venv
-
-   # Linux/macOS
-   source venv/bin/activate
-
-   # Windows
-   .\venv\Scripts\activate
-   ```
-
-
 ## Using the Toolkit
 Once the repository is set up and the `.env` file is updated, build and start the toolkit with the following command from the base directory:
 ```bash
 docker compose -f docker-compose.yml -f components/serverless/docker-compose.serverless.yml -f docker-compose.override.yml up -d
 ```
+The first time this command is run it will build the container that hosts the fiftyOne app and the jupyter server. If you'd like to rebuild the container later, you can use the "--build command". These two services are coupled because some features of fiftyOne must be used in code. 
+
 ---
 ### Localhost Ports for Applications
 After starting the toolkit, you can access the following applications on your local machine:
 
+- **Jupyter Notebook**: Accessible at `http://localhost:8888`
 - **FiftyOne Dataset Manager**: Accessible at `http://localhost:5151`
 - **CVAT Annotation Tool**: Accessible at `http://localhost:8080`
 - **CVAT Nuclio Dashboard**: Accessible at `http://localhost:8090`
@@ -69,25 +58,19 @@ Stop the toolkit using the command below. Stopping via docker desktop can be unp
 docker compose -f docker-compose.yml -f components/serverless/docker-compose.serverless.yml -f docker-compose.override.yml down
 ```
 ---
-### Adding Data to FiftyOne
-To add data to the toolkit’s FiftyOne instance, follow these steps:
-1. **Place the Dataset in the Shared Directory**
-   - Copy your dataset (images, videos, etc.) into the shared datasets directory. By default, this directory is located at:
-     ```
-     /datasets
-     ```
-   - Ensure the dataset is organized appropriately for import: https://docs.voxel51.com/user_guide/dataset_creation/datasets.html
+### Workflow
+**The basic workflow of CCVT is as follow:**
+1.  Import data into fiftyone.
+2.  Evaluate a base model on the uploaded data.
+3.  Use fiftyOne to identify instances the base model performs poorly on.
+4.  Request annotation from CVAT of these instances
+5.  Use CVAT for manual annotation.
+6.  Pull the completed annotations back into fiftyOne.
+7.  Create train and val splits for model retraining.
+8.  Retrain model in juptyer notebook.
+9.  Evaluate new model to ensure improved performance.
+10. Export and redeploy new model.
 
-2. **Update the `fiftyone-init.sh` Script**
-     ```bash
-     # Load datasets into app, type must be a one defined in https://docs.voxel51.com/user_guide/dataset_creation/datasets.html
-    fiftyone datasets create --name Data --dataset-dir datasets/img_dir --type "fiftyone.types.ImageDirectory"
-     ```
-3. **Restart the Toolkit**
-   - After updating the script, restart the FiftyOne container to ensure the dataset is imported:
-     ```bash
-     docker compose restart fiftyone
-     ```
 ---
 ### Starting CVAT AI features
 You must deploy a model as a nuclio function in order for CVAT to use it. Examples for several model types are located in the serverless directory. These models can be run on cpu or GPU but note that GPU setups are more resource intesive and may require additional configuration of your system to support. Please refer to the [CVAT documentation](https://docs.cvat.ai/docs/administration/advanced/installation_automatic_annotation/) for addtional info.<br>
