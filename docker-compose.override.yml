@@ -34,7 +34,7 @@ services:
       - "5151:5151"  # FiftyOne port
       - "8888:8888"  # Jupyter Notebook port
     volumes:
-      - ./shared:/shared  # Mount shared dataset directory
+      - ./shared:/shared  # Mount shared dataset directory, dockerfile is dependent on this
     networks:
       - cvat
     environment:

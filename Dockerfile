@@ -2,14 +2,17 @@
 FROM voxel51/fiftyone:latest
 
 #fiftyone ENV variables
-ENV FIFTYONE_MODEL_ZOO_DIR=/fiftyone/models \
-    FIFTYONE_DATASET_ZOO_DIR=/fiftyone/zoo \
-    FIFTYONE_PLUGINS_DIR=/fiftyone/plugins \
-    FIFTYONE_DATABASE_DIR=/shared/db \
-    FIFTYONE_DEFAULT_DATASET_DIR=/shared/datasets
+ENV FIFTYONE_DATABASE_DIR=/shared/db \
+    FIFTYONE_DEFAULT_DATASET_DIR=/shared/datasets \
+    FIFTYONE_PLUGINS_DIR=/fiftyone/plugins 
 
-# Install packages
-RUN  pip install --upgrade pip && pip install jupyter torch torchvision umap-learn
+
+# Install general packages
+RUN  pip install --upgrade pip && pip install jupyter umap-learn
+
+# Install big packages seperate to benefit from caching
+RUN  pip install torch torchvision 
+
 
 # Install the required plugins
 RUN PLUGINS="@voxel51/annotation @voxel51/brain @voxel51/io @voxel51/plugins @voxel51/utils" && \
@@ -19,7 +22,6 @@ RUN PLUGINS="@voxel51/annotation @voxel51/brain @voxel51/io @voxel51/plugins @vo
     done
 
 # Expose ports for FiftyOne and Jupyter
-# EXPOSE 5151 8888
 EXPOSE 5151 8888
 
 # Start both processes in the same container
