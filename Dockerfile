@@ -4,14 +4,18 @@ FROM voxel51/fiftyone:latest
 #fiftyone ENV variables
 ENV FIFTYONE_DATABASE_DIR=/shared/db \
     FIFTYONE_DEFAULT_DATASET_DIR=/shared/datasets \
-    FIFTYONE_PLUGINS_DIR=/fiftyone/plugins 
+    FIFTYONE_PLUGINS_DIR=/fiftyone/plugins \
+    FIFTYONE_DATASET_ZOO_DIR=/shared/fiftyone_zoo/datasets \
+    FIFTYONE_MODEL_ZOO_DIR=/shared/fiftyone_zoo/models 
+
 
 
 # Install general packages
 RUN  pip install --upgrade pip && pip install jupyter umap-learn
 
 # Install big packages seperate to benefit from caching
-RUN  pip install torch torchvision 
+RUN  pip install torch 
+RUN  pip install torchvision
 
 
 # Install the required plugins
