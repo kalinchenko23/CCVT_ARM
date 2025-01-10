@@ -1,5 +1,5 @@
 # Use the official FiftyOne image as the base
-FROM voxel51/fiftyone:latest
+FROM voxel51/fiftyone:1.2.0
 
 #fiftyone ENV variables
 ENV FIFTYONE_DATABASE_DIR=/shared/db \

@@ -49,7 +49,7 @@ After starting the toolkit, you can access the following applications on your lo
 - **Jupyter Notebook**: Accessible at `http://localhost:8888`
 - **FiftyOne Dataset Manager**: Accessible at `http://localhost:5151`
 - **CVAT Annotation Tool**: Accessible at `http://localhost:8080`
-- **CVAT Nuclio Dashboard**: Accessible at `http://localhost:8090`
+- **CVAT Nuclio Dashboard**: Accessible at `http://localhost:8070`
 - **MLFlow Dashboard**: Accessible at `http://localhost:5000`
 ---
 ### Stopping the Toolkit

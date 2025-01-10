@@ -10,10 +10,12 @@ services:
       - DJANGO_SUPERUSER_PASSWORD=${DJANGO_SUPERUSER_PASSWORD}
     entrypoint: >
       /bin/sh -c "
-      ./wait-for-it.sh cvat_server:8080 --timeout=60 --strict &&
+      ls &&
+      pwd &&
+      /home/django/wait-for-it.sh cvat_server:8080 --timeout=60 --strict &&
       python3 manage.py createsuperuser --noinput || echo 'Superuser already exists'"
     volumes:
-      - ./wait-for-it.sh:/wait-for-it.sh  # Mount the wait-for-it script
+      - ./wait-for-it.sh:/home/django/wait-for-it.sh  # Mount the wait-for-it script
     networks:
       - cvat
     restart: "no"  # One-time service, no need to restart
