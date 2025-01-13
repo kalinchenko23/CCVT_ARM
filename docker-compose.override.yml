@@ -10,8 +10,6 @@ services:
       - DJANGO_SUPERUSER_PASSWORD=${DJANGO_SUPERUSER_PASSWORD}
     entrypoint: >
       /bin/sh -c "
-      ls &&
-      pwd &&
       /home/django/wait-for-it.sh cvat_server:8080 --timeout=60 --strict &&
       python3 manage.py createsuperuser --noinput || echo 'Superuser already exists'"
     volumes:
@@ -34,8 +32,8 @@ services:
               count: 1  # Adjust as needed for the number of GPUs, or use all
               capabilities: [gpu]
     ports:
-      - "5151:5151"  # FiftyOne port
-      - "8888:8888"  # Jupyter Notebook port
+      - 5151:5151  # FiftyOne port
+      - 8888:8888  # Jupyter Notebook port
     volumes:
       - ./shared:/shared  # Mount shared dataset directory, dockerfile is dependent on this
     networks:
