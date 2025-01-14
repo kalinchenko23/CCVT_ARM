@@ -52,6 +52,25 @@ After starting the toolkit, you can access the following applications on your lo
 - **CVAT Nuclio Dashboard**: Accessible at `http://localhost:8070`
 - **MLFlow Dashboard**: Accessible at `http://localhost:5000`
 ---
+
+### "Multiplayer" Version Setup (LAN Access)
+CCVT also supports a collaborative setup where other users can access a host's CCVT instance via the host's public IP. The default setup exposes ONLY CVAT at `http://{host_public_ip}:8080`, but the host can expose other apps by removing the localhost (127.0.0.1) specification in the port biding of the `docker-compose.multiplayer.yml` file.
+
+**IMPORTANT**: Multiplayer version should ONLY be used in a secure, private network where unauthorized parties do not have access.
+
+Below are the steps to launching CCVT in multiplayer mode:
+1. Identify your public IP over the secure network, then set the public IP as the `MULTIPLAYER_IP` variable's value in the `.env` file.
+
+a. For Linux: terminal -> `curl ifconfig.me`
+b. For Windows (or WSL): cmd -> `ipconfig.exe` -> find the value corresponding to your network's IPv4 Address
+
+2. Start the toolkit in multiplayer mode with the command below:
+```bash
+docker compose -f docker-compose.yml -f components/serverless/docker-compose.serverless.yml -f docker-compose.multiplayer.yml up -d
+```
+
+\* For WSL users, there is a `multiplayer.sh` script provided that handles the steps above and lauch multiplayer mode CCVT.
+
 ### Stopping the Toolkit
 Stop the toolkit using the command below. Stopping via docker desktop can be unpredictable.
 ```bash
