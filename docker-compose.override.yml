@@ -53,7 +53,7 @@ services:
       - MLFLOW_ARTIFACT_ROOT=/mlflow/artifacts
       - BACKEND_STORE_URI=sqlite:///mlflow/mlflow.db  # Using SQLite by default, can be changed to another backend
     ports:
-      - "5000:5000"
+      - 5000:5000
     command: mlflow server --dev --host 0.0.0.0 
     networks:
       - cvat 
