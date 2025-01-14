@@ -62,6 +62,7 @@ Below are the steps to launching CCVT in multiplayer mode:
 1. Identify your public IP over the secure network, then set the public IP as the `MULTIPLAYER_IP` variable's value in the `.env` file.
 
 a. For Linux: terminal -> `curl ifconfig.me`
+
 b. For Windows (or WSL): cmd -> `ipconfig.exe` -> find the value corresponding to your network's IPv4 Address
 
 2. Start the toolkit in multiplayer mode with the command below:
@@ -69,7 +70,8 @@ b. For Windows (or WSL): cmd -> `ipconfig.exe` -> find the value corresponding t
 docker compose -f docker-compose.yml -f components/serverless/docker-compose.serverless.yml -f docker-compose.multiplayer.yml up -d
 ```
 
-\* For WSL users, there is a `multiplayer.sh` script provided that handles the steps above and lauch multiplayer mode CCVT.
+\* *For WSL users, there is a `multiplayer.sh` script provided that handles the steps above and lauch multiplayer mode CCVT.*
+
 
 ### Stopping the Toolkit
 Stop the toolkit using the command below. Stopping via docker desktop can be unpredictable.
