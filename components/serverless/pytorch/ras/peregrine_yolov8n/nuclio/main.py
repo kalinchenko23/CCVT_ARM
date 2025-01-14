@@ -25,7 +25,7 @@ def handler(context, event):
 	context.logger.info('Run Peregrine YOLO v8 nano model')
 	data = event.body
 	buf = io.BytesIO(base64.b64decode(data["image"]))
-	threshold = float(data.get("threshold", 0.25))
+	threshold = float(data.get("threshold", 0.5))
 	image = Image.open(buf)
 
 	results = context.user_data.model.infer(image, threshold)
