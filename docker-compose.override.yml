@@ -32,8 +32,8 @@ services:
               count: 1  # Adjust as needed for the number of GPUs, or use all
               capabilities: [gpu]
     ports:
-      - 5151:5151  # FiftyOne port
-      - 8888:8888  # Jupyter Notebook port
+      - 127.0.0.1:5151:5151  # FiftyOne port
+      - 127.0.0.1:8888:8888  # Jupyter Notebook port
     volumes:
       - ./shared:/shared  # Mount shared dataset directory, dockerfile is dependent on this
     networks:
@@ -53,7 +53,7 @@ services:
       - MLFLOW_ARTIFACT_ROOT=/mlflow/artifacts
       - BACKEND_STORE_URI=sqlite:///mlflow/mlflow.db  # Using SQLite by default, can be changed to another backend
     ports:
-      - 5000:5000
+      - 127.0.0.1:5000:5000
     command: mlflow server --dev --host 0.0.0.0 
     networks:
       - cvat 
