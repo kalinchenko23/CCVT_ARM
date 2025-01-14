@@ -1,0 +1,51 @@
+metadata:
+  name: pth-ras-peregrine-yolov8n
+  namespace: cvat
+  annotations:
+    name: Peregrine YOLOv8 Nano
+    type: detector
+    spec: |
+      [
+        { "id": 1, "name": "vehicle", "type": "rectangle" },
+        { "id": 2, "name": "person", "type": "rectangle" }
+      ]
+
+spec:
+  description: YOLOv8 Nano finetuned on Peregrine data from RAS-TacML optimized for GPU
+  runtime: 'python:3.10'
+  handler: main:handler
+  eventTimeout: 30s
+  debug: true
+  build:
+    image: cvat.pth.ras.peregrine.yolov8n:0.0.1-gpu
+    baseImage: python:3.10-slim
+    directives:
+      preCopy:
+      # set NVIDIA container runtime settings
+        - kind: USER
+          value: root
+        - kind: RUN
+          value: apt update && apt install --no-install-recommends -y wget libgl1 libglib2.0-0
+        - kind: RUN
+          value: pip install --no-cache-dir ultralytics pyyaml pillow opencv-python
+        - kind: WORKDIR
+          value: /opt/nuclio
+
+  triggers:
+    myHttpTrigger:
+      maxWorkers: 1
+      kind: 'http'
+      workerAvailabilityTimeoutMilliseconds: 10000
+      attributes:
+        maxRequestBodySize: 33554432 # 32MB
+
+  resources:
+    limits:
+      nvidia.com/gpu: 1
+
+  platform:
+    attributes:
+      restartPolicy:
+        name: always
+        maximumRetryCount: 3
+      mountMode: volume
