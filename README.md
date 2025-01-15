@@ -38,7 +38,7 @@ The `.env` file contains configuration settings required for the toolkit. Specif
 ## Using the Toolkit
 Once the repository is set up and the `.env` file is updated, build and start the toolkit with the following command from the base directory:
 ```bash
-docker compose -f docker-compose.yml -f components/serverless/docker-compose.serverless.yml -f docker-compose.override.yml up -d
+docker compose -f docker-compose.yml -f docker-compose.override.yml up -d
 ```
 The first time this command is run it will build the container that hosts the fiftyOne app and the jupyter server. If you'd like to rebuild the container later, you can use the "--build command". These two services are coupled because some features of fiftyOne must be used in code. 
 
@@ -52,10 +52,11 @@ After starting the toolkit, you can access the following applications on your lo
 - **CVAT Nuclio Dashboard**: Accessible at `http://localhost:8070`
 - **MLFlow Dashboard**: Accessible at `http://localhost:5000`
 ---
+
 ### Stopping the Toolkit
 Stop the toolkit using the command below. Stopping via docker desktop can be unpredictable.
 ```bash
-docker compose -f docker-compose.yml -f components/serverless/docker-compose.serverless.yml -f docker-compose.override.yml down
+docker compose -f docker-compose.yml  -f docker-compose.override.yml down
 ```
 ---
 ### Workflow
@@ -72,11 +73,46 @@ docker compose -f docker-compose.yml -f components/serverless/docker-compose.ser
 10. Export and redeploy new model.
 
 ---
-### Starting CVAT AI features
+## Advanced CVAT Features
+
+### Expose CVAT to LAN for Collaborative Labelling
+CCVT also supports a collaborative setup where other users can access a host's CCVT instance via the host's public IP. Set the environment variable `CVAT_HOST` to you host machine's ip address to expose the service at `http://{host_public_ip}:8080`. Note that this will prevent you from accessing the application from the localhost url.
+> **IMPORTANT:** Multiplayer version should ONLY be used in a secure, private network where unauthorized parties do not have access.
+```bash
+# LINUX/WSL: set CVAT_HOST environment variable in terminal
+export CVAT_HOST=$(ipconfig.exe | grep "IPv4 Address" | awk '{print $NF}' | head -n 1) && echo $CVAT_HOST
+
+# WINDOWS: set the CVAT_HOST environment variable in Windows PowerShell
+$env:CVAT_HOST = (Get-NetIPAddress -AddressFamily IPv4 | `
+    Where-Object { $_.InterfaceAlias -like "*Wi-Fi*" -or $_.InterfaceAlias -like "*Ethernet*" } | `
+    Select-Object -ExpandProperty IPAddress | `
+    Select-Object -First 1); Write-Output $env:CVAT_HOST
+
+# Start and stop the containers as normal.
+docker compose -f docker-compose.yml -f docker-compose.override.yml up -d
+docker compose -f docker-compose.yml -f docker-compose.override.yml down
+
+## To disable LAN access, delete the CVAT_HOST environment variable and restart the containers.
+# LINUX/WSL
+unset CVAT_HOST
+# WINDOWS
+Remove-Item Env:CVAT_HOST
+
+```
+
+
+### CVAT AI features
 You must deploy a model as a nuclio function in order for CVAT to use it. Examples for several model types are located in the serverless directory. These models can be run on cpu or GPU but note that GPU setups are more resource intesive and may require additional configuration of your system to support. Please refer to the [CVAT documentation](https://docs.cvat.ai/docs/administration/advanced/installation_automatic_annotation/) for addtional info.<br>
 
-> [!IMPORTANT]
-> You must install the nuclio command line to use the provided deployment helper scripts as outlined in the [CVAT docs](https://docs.cvat.ai/docs/administration/advanced/installation_automatic_annotation/).
+```bash
+# start CCVT with the CVAT AI Feature containers
+docker compose -f docker-compose.yml -f components/serverless/docker-compose.serverless.yml -f \ docker-compose.override.yml up -d
+
+#Stop CCVT with the CVAT AI Feature containers
+docker compose -f docker-compose.yml -f components/serverless/docker-compose.serverless.yml -f \ docker-compose.override.yml down
+```
+
+> **IMPORTANT:** You must install the nuclio command line to use the provided deployment helper scripts as outlined in the [CVAT docs](https://docs.cvat.ai/docs/administration/advanced/installation_automatic_annotation/).
 
 
 ```bash
@@ -95,3 +131,4 @@ chmod +x deploy_cpu.sh deploy_gpu.sh
 ./deploy_cpu.sh 
 ./deploy_gpu.sh 
 ```
+
