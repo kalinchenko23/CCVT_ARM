@@ -79,8 +79,11 @@ docker compose -f docker-compose.yml  -f docker-compose.override.yml down
 CCVT also supports a collaborative setup where other users can access a host's CCVT instance via the host's public IP. Set the environment variable `CVAT_HOST` to you host machine's ip address to expose the service at `http://{host_public_ip}:8080`. Note that this will prevent you from accessing the application from the localhost url.
 > **IMPORTANT:** Multiplayer version should ONLY be used in a secure, private network where unauthorized parties do not have access.
 ```bash
-# LINUX/WSL: set CVAT_HOST environment variable in terminal
-export CVAT_HOST=$(ipconfig.exe | grep "IPv4 Address" | awk '{print $NF}' | head -n 1) && echo $CVAT_HOST
+# LINUX: set CVAT_HOST environment variable in terminal
+export CVAT_HOST=$(ip -4 addr show eth0 | grep -oP '(?<=inet\s)\d+(\.\d+){3}') && echo $CVAT_HOST
+
+# WSL: set CVAT_HOST environment variable in terminal to use Host machine IP
+export CVAT_HOST=$(ipconfig.exe | grep "Wireless LAN" -A4 | grep "IPv4 Address" | grep -oP '\d+\.\d+\.\d+\.\d+') && echo $CVAT_HOST
 
 # WINDOWS: set the CVAT_HOST environment variable in Windows PowerShell
 $env:CVAT_HOST = (Get-NetIPAddress -AddressFamily IPv4 | `
