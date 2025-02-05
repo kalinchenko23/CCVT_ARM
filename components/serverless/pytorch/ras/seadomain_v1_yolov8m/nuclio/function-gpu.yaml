@@ -1,0 +1,50 @@
+metadata:
+  name: pth-ras-seadomainv1-yolov8m
+  namespace: cvat
+  annotations:
+    name: Sea Domain v1 YOLOv8 Medium
+    type: detector
+    spec: |
+      [
+        { "id": 1, "name": "watercraft", "type": "rectangle" }
+      ]
+
+spec:
+  description: YOLOv8 Medium finetuned on Open-Source sea domain data from RAS-TacML optimized for GPU
+  runtime: 'python:3.10'
+  handler: main:handler
+  eventTimeout: 30s
+  debug: true
+  build:
+    image: cvat.pth.ras.seadomainv1.yolov8m:0.0.1-gpu
+    baseImage: python:3.10-slim
+    directives:
+      preCopy:
+      # set NVIDIA container runtime settings
+        - kind: USER
+          value: root
+        - kind: RUN
+          value: apt update && apt install --no-install-recommends -y wget libgl1 libglib2.0-0
+        - kind: RUN
+          value: pip install --no-cache-dir ultralytics pyyaml pillow opencv-python
+        - kind: WORKDIR
+          value: /opt/nuclio
+
+  triggers:
+    myHttpTrigger:
+      maxWorkers: 1
+      kind: 'http'
+      workerAvailabilityTimeoutMilliseconds: 10000
+      attributes:
+        maxRequestBodySize: 33554432 # 32MB
+
+  resources:
+    limits:
+      nvidia.com/gpu: 1
+
+  platform:
+    attributes:
+      restartPolicy:
+        name: always
+        maximumRetryCount: 3
+      mountMode: volume
