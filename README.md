@@ -109,7 +109,7 @@ You must deploy a model as a nuclio function in order for CVAT to use it. Exampl
 docker compose -f docker-compose.yml -f components/serverless/docker-compose.serverless.yml -f docker-compose.override.yml up -d
 
 #Stop CCVT with the CVAT AI Feature containers
-docker compose -f docker-compose.yml -f components/serverless/docker-compose.serverless.yml -f \ docker-compose.override.yml down
+docker compose -f docker-compose.yml -f components/serverless/docker-compose.serverless.yml -f docker-compose.override.yml down
 ```
 
 > **IMPORTANT:** You must install the nuclio command line to use the provided deployment helper scripts as outlined in the [CVAT docs](https://docs.cvat.ai/docs/administration/advanced/installation_automatic_annotation/).

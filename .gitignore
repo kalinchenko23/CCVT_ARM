@@ -2,4 +2,8 @@ venv/
 .env
 mlflow/
 models/
-shared/
+shared/datasets/
+shared/db/
+shared/media/
+shared/fiftyone_zoo/
+.ipynb_checkpoints/
