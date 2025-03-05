@@ -27,14 +27,25 @@ Before you begin, ensure the following software is installed on your system:
 
    cd CCVT
    ```
-2. Update the `.env` File
-The `.env` file contains configuration settings required for the toolkit. Specifically, this seeds a superuser account in the local CVAT and provdies those credentials to fiftyOne to integrate the two applications. Open the `.env` file in a text editor and update the following values:
-   ```bash
-   # Superuser credentials for CVAT
-   DJANGO_SUPERUSER_USERNAME=your_username
-   DJANGO_SUPERUSER_EMAIL=your_email@example.com
-   DJANGO_SUPERUSER_PASSWORD=your_secure_password
-   ```
+2. Update the `.env` File. The `.env` file contains configuration settings required for the toolkit. 
+
+   i.  This seeds a superuser account in the local CVAT and provdies those credentials to fiftyOne to integrate the two applications. Open the `.env` file in a text editor and update the following values:
+      ```bash
+      # Superuser credentials for CVAT
+      DJANGO_SUPERUSER_USERNAME=your_username
+      DJANGO_SUPERUSER_EMAIL=your_email@example.com
+      DJANGO_SUPERUSER_PASSWORD=your_secure_password
+      ```
+   ii. [Optional] Mount source and export data directories. This allows you to easily use an existing directory of data in CCVT as the source directory and a export directory to easily retreive artifacts created in CCVT. The source directory is read-only by default to prevent accidental data deletion. 
+      ```bash
+      # Path to source data directory (default: read-only)
+      SOURCE_DATA_PATH=/mnt/c/Users/<your-username>/Desktop/CCVT/DATA/
+      # READ_ONLY_SOURCE_DATA=false #danger - uncomment to write to source directory
+
+      # Path to export data directory (read-write)
+      EXPORT_DATA_PATH=/mnt/c/Users/<your-username>/Desktop/CCVT/EXPORT/
+      
+      ```
 ## Using the Toolkit
 Once the repository is set up and the `.env` file is updated, build and start the toolkit with the following command from the base directory:
 ```bash
