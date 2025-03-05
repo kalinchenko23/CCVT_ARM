@@ -1,0 +1,14 @@
+# Start with the official CVAT server image
+FROM cvat/server:${CVAT_VERSION:-dev}
+
+# Switch to root, install packages, then switch back
+USER root
+
+RUN apt-get update && \
+    apt-get install -y python3-distutils python3-setuptools python3-pip python3-venv && \
+    rm -rf /var/lib/apt/lists/* && \
+    python3 -m ensurepip --upgrade && \
+    python3 -m pip install --upgrade pip && \
+    python3 -m pip install --no-cache-dir cvat-cli cvat-sdk
+
+USER django
