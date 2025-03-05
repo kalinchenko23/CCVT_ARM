@@ -1,0 +1,14 @@
+[
+    {"name": "person",
+      "type": "rectangle"
+    },
+    {"name": "civ_vic",
+      "type": "rectangle"
+    },
+    {"name": "tactical_vic",
+      "type": "rectangle"
+    },
+    {"name": "armored_combat_vic",
+      "type": "rectangle"
+    }
+]

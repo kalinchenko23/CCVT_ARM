@@ -89,8 +89,8 @@ $env:CVAT_HOST = (Get-NetIPAddress -AddressFamily IPv4 | `
     Select-Object -First 1); Write-Output $env:CVAT_HOST
 
 # Start and stop the containers as normal.
-docker compose -f docker-compose.yml -f docker-compose.override.yml up -d
-docker compose -f docker-compose.yml -f docker-compose.override.yml down
+docker compose up -d
+docker compose down
 
 ## To disable LAN access, delete the CVAT_HOST environment variable and restart the containers.
 # LINUX/WSL
@@ -106,10 +106,10 @@ You must deploy a model as a nuclio function in order for CVAT to use it. Exampl
 
 ```bash
 # start CCVT with the CVAT AI Feature containers
-docker compose -f docker-compose.yml -f components/serverless/docker-compose.serverless.yml -f docker-compose.override.yml up -d
+docker compose -f compose.yml -f components/serverless/compose.serverless.yml -f compose.override.yml up -d
 
 #Stop CCVT with the CVAT AI Feature containers
-docker compose -f docker-compose.yml -f components/serverless/docker-compose.serverless.yml -f docker-compose.override.yml down
+docker compose -f compose.yml -f components/serverless/compose.serverless.yml -f compose.override.yml down
 ```
 
 > **IMPORTANT:** You must install the nuclio command line to use the provided deployment helper scripts as outlined in the [CVAT docs](https://docs.cvat.ai/docs/administration/advanced/installation_automatic_annotation/).
