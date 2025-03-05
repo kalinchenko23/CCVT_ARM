@@ -27,18 +27,25 @@ Before you begin, ensure the following software is installed on your system:
 
    cd CCVT
    ```
+   
 2. Update the `.env` File
-The `.env` file contains configuration settings required for the toolkit. Specifically, this seeds a superuser account in the local CVAT and provdies those credentials to fiftyOne to integrate the two applications. Open the `.env` file in a text editor and update the following values:
+The `.env` file contains configuration settings required for the toolkit. Specifically, this seeds a superuser account in the local CVAT, along with an organization and project. The CVAT credentials are then provided to fiftyOne to integrate the two applications. Open the `.env` file in a text editor and update the following values:
    ```bash
+   # Recommend not modifying the CVAT_VERSION - could lead to dependency issues.
+   CVAT_VERSION=v2.31.0
+   CVAT_ORG=default
+   CVAT_PROJ=new_project
    # Superuser credentials for CVAT
    DJANGO_SUPERUSER_USERNAME=your_username
    DJANGO_SUPERUSER_EMAIL=your_email@example.com
    DJANGO_SUPERUSER_PASSWORD=your_secure_password
    ```
+*We recommend not modifying the CVAT_VERSION - could lead to dependency issues.*
+
 ## Using the Toolkit
 Once the repository is set up and the `.env` file is updated, build and start the toolkit with the following command from the base directory:
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.override.yml up -d
+docker compose up -d
 ```
 The first time this command is run it will build the container that hosts the fiftyOne app and the jupyter server. If you'd like to rebuild the container later, you can use the "--build command". These two services are coupled because some features of fiftyOne must be used in code. 
 
@@ -56,7 +63,7 @@ After starting the toolkit, you can access the following applications on your lo
 ### Stopping the Toolkit
 Stop the toolkit using the command below. Stopping via docker desktop can be unpredictable.
 ```bash
-docker compose -f docker-compose.yml  -f docker-compose.override.yml down
+docker compose down
 ```
 ---
 ### Workflow
