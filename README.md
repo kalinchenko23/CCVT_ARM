@@ -31,7 +31,7 @@ Before you begin, ensure the following software is installed on your system:
 
    i.  This seeds a superuser account in the local CVAT, along with an initial organization and project, and provdies those credentials to fiftyOne to integrate the two applications. Open the `.env` file in a text editor and update the following values:
       ```bash
-      CVAT_VERSION=v2.31.0 #Do not recommend changing this version.
+      CVAT_VERSION=v2.31.0 # Do not recommend changing this version.
       CVAT_ORG=default
       CVAT_PROJ=new_project
       # Superuser credentials for CVAT
