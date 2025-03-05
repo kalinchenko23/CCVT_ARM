@@ -34,7 +34,7 @@ services:
       context: .
       dockerfile: Dockerfile  
     container_name: fiftyone-app
-    shm_size: '4gb'
+    shm_size: '16gb'
     deploy:
       resources:
         reservations:
@@ -45,8 +45,17 @@ services:
     ports:
       - 127.0.0.1:5151:5151  # FiftyOne port
       - 127.0.0.1:8888:8888  # Jupyter Notebook port
+
     volumes:
-      - ./shared:/shared  # Mount shared dataset directory, dockerfile is dependent on this
+      - ./shared:/shared   # Mount shared dataset directory, dockerfile is dependent on this
+      - type: bind
+        source: ${SOURCE_DATA_PATH:-./shared/data}
+        target: /shared/data
+        read_only: ${READ_ONLY_SOURCE_DATA:-true}  # defaults to the data directory in this repo
+
+      - type: bind
+        source: ${EXPORT_DATA_PATH:-./shared/export}
+        target: /shared/export
     networks:
       - cvat
     environment:

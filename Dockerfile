@@ -3,7 +3,7 @@ FROM voxel51/fiftyone:1.3.0-python3.11
 
 #fiftyone ENV variables
 ENV FIFTYONE_DATABASE_DIR=/shared/db \
-    FIFTYONE_DEFAULT_DATASET_DIR=/shared/datasets \
+    FIFTYONE_DEFAULT_DATASET_DIR=/shared/data \
     FIFTYONE_PLUGINS_DIR=/fiftyone/plugins \
     FIFTYONE_DATASET_ZOO_DIR=/shared/fiftyone_zoo/datasets \
     FIFTYONE_MODEL_ZOO_DIR=/shared/fiftyone_zoo/models 
