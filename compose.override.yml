@@ -29,12 +29,14 @@ services:
       - cvat
     restart: "no"  # One-time service, no need to restart
 
-  fiftyone:
+  ccvt_jupyter_51:
     build:  
       context: .
-      dockerfile: Dockerfile  
-    container_name: fiftyone-app
-    shm_size: '16gb'
+      dockerfile: Dockerfile
+      args:
+        FIFTYONE_VERSION: ${FIFTYONE_VERSION}  
+    container_name: ccvt_jupyter_51
+    shm_size: '32gb'
     deploy:
       resources:
         reservations:
@@ -67,7 +69,7 @@ services:
     restart: unless-stopped  
 
   mlflow:
-    image: ghcr.io/mlflow/mlflow:latest  # Official MLflow Docker image
+    image: ghcr.io/mlflow/mlflow:${MLFLOW_VERSION:-latest} # Official MLflow Docker image
     container_name: mlflow
     environment:
       - MLFLOW_ARTIFACT_ROOT=/mlflow/artifacts
