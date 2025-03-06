@@ -167,7 +167,7 @@ services:
     depends_on: *backend-deps
     environment:
       <<: *backend-env
-      NUMPROCS: 1
+      NUMPROCS: 2
     command: run worker.annotation
     volumes:
       - cvat_data:/home/django/data
@@ -215,7 +215,7 @@ services:
     depends_on: *backend-deps
     environment:
       <<: [*backend-env, *clickhouse-env]
-      NUMPROCS: 2
+      NUMPROCS: 1
     command: run worker.analytics_reports
     volumes:
       - cvat_data:/home/django/data

@@ -27,18 +27,32 @@ Before you begin, ensure the following software is installed on your system:
 
    cd CCVT
    ```
-2. Update the `.env` File
-The `.env` file contains configuration settings required for the toolkit. Specifically, this seeds a superuser account in the local CVAT and provdies those credentials to fiftyOne to integrate the two applications. Open the `.env` file in a text editor and update the following values:
+2. Update the `.env` File. The `.env` file contains configuration settings required for the toolkit. 
+
+   i. [Optional] Mount source and export data directories. This allows you to easily use an existing directory of data in CCVT as the source directory and a export directory to easily retreive artifacts created in CCVT. The source directory is read-only by default to prevent accidental data deletion. The examples show the filepath to connect directories located on a windows desktop when running CCVT from WSL. 
+   ```bash
+   # Path to source data directory (default: read-only)
+   SOURCE_DATA_PATH=/mnt/c/Users/<your-username>/Desktop/CCVT/DATA/
+   # READ_ONLY_SOURCE_DATA=false #danger - uncomment to write to source directory
+
+   # Path to export data directory (read-write)
+   EXPORT_DATA_PATH=/mnt/c/Users/<your-username>/Desktop/CCVT/EXPORT/
+   ```
+   ii.  This seeds a superuser account in the local CVAT, along with an initial organization and project, and provdies those credentials to fiftyOne to integrate the two applications. Open the `.env` file in a text editor and update the following values:
    ```bash
    # Superuser credentials for CVAT
    DJANGO_SUPERUSER_USERNAME=your_username
    DJANGO_SUPERUSER_EMAIL=your_email@example.com
    DJANGO_SUPERUSER_PASSWORD=your_secure_password
+   CVAT_ORG=default
+   CVAT_PROJ=new_project
    ```
+   iii. [warning] The container versions and fiftyOne environment variables are also stored in the .env file. Changing these may result in unexpected behavior.
+
 ## Using the Toolkit
 Once the repository is set up and the `.env` file is updated, build and start the toolkit with the following command from the base directory:
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.override.yml up -d
+docker compose up -d
 ```
 The first time this command is run it will build the container that hosts the fiftyOne app and the jupyter server. If you'd like to rebuild the container later, you can use the "--build command". These two services are coupled because some features of fiftyOne must be used in code. 
 
@@ -56,7 +70,7 @@ After starting the toolkit, you can access the following applications on your lo
 ### Stopping the Toolkit
 Stop the toolkit using the command below. Stopping via docker desktop can be unpredictable.
 ```bash
-docker compose -f docker-compose.yml  -f docker-compose.override.yml down
+docker compose down
 ```
 ---
 ### Workflow
@@ -92,8 +106,8 @@ $env:CVAT_HOST = (Get-NetIPAddress -AddressFamily IPv4 | `
     Select-Object -First 1); Write-Output $env:CVAT_HOST
 
 # Start and stop the containers as normal.
-docker compose -f docker-compose.yml -f docker-compose.override.yml up -d
-docker compose -f docker-compose.yml -f docker-compose.override.yml down
+docker compose up -d
+docker compose down
 
 ## To disable LAN access, delete the CVAT_HOST environment variable and restart the containers.
 # LINUX/WSL
@@ -109,10 +123,10 @@ You must deploy a model as a nuclio function in order for CVAT to use it. Exampl
 
 ```bash
 # start CCVT with the CVAT AI Feature containers
-docker compose -f docker-compose.yml -f components/serverless/docker-compose.serverless.yml -f \ docker-compose.override.yml up -d
+docker compose -f compose.yml -f components/serverless/compose.serverless.yml -f compose.override.yml up -d
 
 #Stop CCVT with the CVAT AI Feature containers
-docker compose -f docker-compose.yml -f components/serverless/docker-compose.serverless.yml -f \ docker-compose.override.yml down
+docker compose -f compose.yml -f components/serverless/compose.serverless.yml -f compose.override.yml down
 ```
 
 > **IMPORTANT:** You must install the nuclio command line to use the provided deployment helper scripts as outlined in the [CVAT docs](https://docs.cvat.ai/docs/administration/advanced/installation_automatic_annotation/).
