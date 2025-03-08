@@ -1,14 +1,90 @@
 [
-    {"name": "person",
+    {"name": "car",
       "type": "rectangle"
     },
-    {"name": "civ_vic",
+    {"name": "bus",
       "type": "rectangle"
     },
-    {"name": "tactical_vic",
+    {"name": "pickup_truck",
       "type": "rectangle"
     },
-    {"name": "armored_combat_vic",
+    {"name": "van",
+      "type": "rectangle"
+    },
+
+    {"name": "generator",
+      "type": "rectangle"
+    },
+    {"name": "comms_radar_dish",
+      "type": "rectangle"
+    },
+    {"name": "howitzer",
+      "type": "rectangle"
+    },
+    {"name": "cargo_trailer",
+      "type": "rectangle"
+    },
+
+    {"name": "tanker_truck",
+      "type": "rectangle"
+    },
+    {"name": "cargo_truck",
+      "type": "rectangle"
+    },
+    {"name": "semi_truck",
+      "type": "rectangle"
+    },
+
+    {"name": "light_utility_vic",
+      "type": "rectangle"
+    },
+    {"name": "light_armored_vic",
+      "type": "rectangle"
+    },
+    {"name": "wheel_apc",
+      "type": "rectangle"
+    },
+    {"name": "wheel_ifv",
+      "type": "rectangle"
+    },
+    {"name": "wheel_strat_missile_vic",
+      "type": "rectangle"
+    },
+    {"name": "wheel_tactical_missile_vic",
+      "type": "rectangle"
+    },
+    {"name": "wheel_spa",
+      "type": "rectangle"
+    },
+
+    {"name": "track_spa",
+      "type": "rectangle"
+    },
+    {"name": "track_ifv",
+      "type": "rectangle"
+    },
+    {"name": "track_apc",
+      "type": "rectangle"
+    },
+    {"name": "track_mbt",
+      "type": "rectangle"
+    },
+    {"name": "track_assault_breach_vic",
+      "type": "rectangle"
+    },    
+    {"name": "track_missile_vic",
+      "type": "rectangle"
+    },
+    {"name": "launch_bridge_vic",
+      "type": "rectangle"
+    },
+    {"name": "track_recovery_vic",
+      "type": "rectangle"
+    },
+    {"name": "bulldozer",
+      "type": "rectangle"
+    },
+    {"name": "excavator",
       "type": "rectangle"
     }
 ]

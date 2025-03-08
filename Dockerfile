@@ -4,14 +4,6 @@ ARG FIFTYONE_VERSION=latest
 # 2) Use the ARG in your base image
 FROM voxel51/fiftyone:${FIFTYONE_VERSION}
 
-# 3) build time ARGs from .env
-ARG FIFTYONE_DATABASE_DIR
-ARG FIFTYONE_DEFAULT_DATASET_DIR
-ARG FIFTYONE_PLUGINS_DIR
-ARG FIFTYONE_DATASET_ZOO_DIR
-ARG FIFTYONE_MODEL_ZOO_DIR
-ARG FIFTYONE_DB_NAME
-
 # 4)  Convert those ARGs to ENV if you want them set inside the container at runtime
 ENV FIFTYONE_DATABASE_DIR=$FIFTYONE_DATABASE_DIR \
     FIFTYONE_DEFAULT_DATASET_DIR=$FIFTYONE_DEFAULT_DATASET_DIR \
@@ -29,7 +21,7 @@ RUN pip install opencv-python==4.11.0.86
 RUN pip install torch==2.6.0
 RUN pip install torchvision==0.21.0
 RUN pip install ultralytics==8.3.84
-RUN  pip install scikit-learn==1.6.1
+RUN pip install scikit-learn==1.6.1
 
 # Install the required plugins (Optional: @jacobmarks/image-quality-issues/)
 RUN PLUGINS="@voxel51/annotation @voxel51/brain @voxel51/io @voxel51/plugins @voxel51/utils" && \
