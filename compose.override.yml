@@ -63,7 +63,7 @@ services:
     environment:
       - FIFTYONE_DATABASE_DIR=${FIFTYONE_DATABASE_DIR:-/shared/db}
       - FIFTYONE_DEFAULT_DATASET_DIR=${FIFTYONE_DEFAULT_DATASET_DIR:-/shared/data}
-      - FIFTYONE_PLUGINS_DIR=${FIFTYONE_PLUGINS_DIR:-/shared/plugins}
+      - FIFTYONE_PLUGINS_DIR=${FIFTYONE_PLUGINS_DIR:-/fiftyone/default/__plugins__}
       - FIFTYONE_DATASET_ZOO_DIR=${FIFTYONE_DATASET_ZOO_DIR:-/shared/dataset_zoo}
       - FIFTYONE_MODEL_ZOO_DIR=${FIFTYONE_MODEL_ZOO_DIR:-/shared/model_zoo}
       - FIFTYONE_DB_NAME=${FIFTYONE_DB_NAME:-fiftyone}
