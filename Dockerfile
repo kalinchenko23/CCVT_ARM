@@ -33,6 +33,7 @@ RUN PLUGINS="@voxel51/annotation @voxel51/brain @voxel51/io @voxel51/plugins @vo
 # Install community plugins
 RUN fiftyone plugins download https://github.com/danielgural/clustering_algorithms
 RUN fiftyone plugins download https://github.com/jacobmarks/image-deduplication-plugin
+RUN fiftyone plugins download https://github.com/ehofesmann/edit_label_attributes
 
 # Expose ports for FiftyOne and Jupyter
 EXPOSE 5151 8888
