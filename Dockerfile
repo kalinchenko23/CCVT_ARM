@@ -5,12 +5,8 @@ ARG FIFTYONE_VERSION=latest
 FROM voxel51/fiftyone:${FIFTYONE_VERSION}
 
 # 4)  Convert those ARGs to ENV if you want them set inside the container at runtime
-ENV FIFTYONE_DATABASE_DIR=$FIFTYONE_DATABASE_DIR \
-    FIFTYONE_DEFAULT_DATASET_DIR=$FIFTYONE_DEFAULT_DATASET_DIR \
-    FIFTYONE_PLUGINS_DIR=$FIFTYONE_PLUGINS_DIR \
-    FIFTYONE_DATASET_ZOO_DIR=$FIFTYONE_DATASET_ZOO_DIR \
-    FIFTYONE_MODEL_ZOO_DIR=$FIFTYONE_MODEL_ZOO_DIR \
-    FIFTYONE_DB_NAME=$FIFTYONE_DB_NAME
+ENV FIFTYONE_DEFAULT_DATASET_DIR=$FIFTYONE_DEFAULT_DATASET_DIR \
+    FIFTYONE_DATASET_ZOO_DIR=$FIFTYONE_DATASET_ZOO_DIR
 
 # 5) Install packages, big packages seperately for caching advantage
 RUN pip install --upgrade pip 
@@ -39,8 +35,8 @@ RUN fiftyone plugins download https://github.com/ehofesmann/edit_label_attribute
 EXPOSE 5151 8888
 
 # 9) Start both processes in the same container
-CMD ["sh", "-c", "jupyter notebook --no-browser --allow-root --ip=0.0.0.0 --port=8888 --NotebookApp.token='' --NotebookApp.password='' /shared & \
-    python .fiftyone-venv/lib/python3.11/site-packages/fiftyone/server/main.py --port 5151"]
+CMD ["sh", "-c", "jupyter notebook --no-browser --allow-root --ip=0.0.0.0 --port=8888 --NotebookApp.token='' --NotebookApp.password='' /root/recipes & \
+    python /opt/.fiftyone-venv/lib/python3.11/site-packages/fiftyone/server/main.py --port 5151"]
 
 
 
