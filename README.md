@@ -149,3 +149,11 @@ chmod +x deploy_cpu.sh deploy_gpu.sh
 ./deploy_gpu.sh 
 ```
 
+### FiftyOne Custom Plugins
+
+The FiftyOne instance on CCVT comes with a suite of pre-installed custom plugins that add powerful features that can greatly enhance your workflow such as: 
+- Image Deduplication
+- Label Attribute Editors
+- Clustering Algorithms
+
+Checkout the [wiki page](https://web.git.mil/ai2c/robotics-and-autonomous-systems/tactical-machine-learning/CCVT/-/wikis/home/Fiftyone_Plugins_Guide) for more details.
