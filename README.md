@@ -45,7 +45,7 @@ Before you begin, ensure the following software is installed on your system:
    DJANGO_SUPERUSER_EMAIL=your_email@example.com
    DJANGO_SUPERUSER_PASSWORD=your_secure_password
    CVAT_ORG=default
-   CVAT_PROJ=new_project
+   CVAT_PROJ=default
    ```
    iii. [warning] The container versions and fiftyOne environment variables are also stored in the .env file. Changing these may result in unexpected behavior.
 
@@ -123,10 +123,10 @@ You must deploy a model as a nuclio function in order for CVAT to use it. Exampl
 
 ```bash
 # start CCVT with the CVAT AI Feature containers
-docker compose -f compose.yml -f components/serverless/compose.serverless.yml -f compose.override.yml up -d
+docker compose -f compose.yml -f compose.serverless.yml up -d
 
 #Stop CCVT with the CVAT AI Feature containers
-docker compose -f compose.yml -f components/serverless/compose.serverless.yml -f compose.override.yml down
+docker compose -f compose.yml -f compose.serverless.yml down
 ```
 
 > **IMPORTANT:** You must install the nuclio command line to use the provided deployment helper scripts as outlined in the [CVAT docs](https://docs.cvat.ai/docs/administration/advanced/installation_automatic_annotation/).
@@ -149,3 +149,11 @@ chmod +x deploy_cpu.sh deploy_gpu.sh
 ./deploy_gpu.sh 
 ```
 
+### FiftyOne Custom Plugins
+
+The FiftyOne instance on CCVT comes with a suite of pre-installed custom plugins that add powerful features that can greatly enhance your workflow such as: 
+- Image Deduplication
+- Label Attribute Editors
+- Clustering Algorithms
+
+Checkout the [wiki page](https://web.git.mil/ai2c/robotics-and-autonomous-systems/tactical-machine-learning/CCVT/-/wikis/home/Fiftyone_Plugins_Guide) for more details.
