@@ -42,8 +42,7 @@ ENV TMPDIR=/tmp
 EXPOSE 5151 8888
 
 # 9) Start both processes in the same container
-CMD ["sh", "-c", "jupyter notebook --no-browser --allow-root --ip=0.0.0.0 --port=8888 --NotebookApp.token='' --NotebookApp.password='' \
-    --NotebookApp.default_url='/lab' /root & \
+CMD ["sh", "-c", "jupyter notebook --no-browser --allow-root --ip=0.0.0.0 --port=8888 --NotebookApp.token='' --NotebookApp.password='' /root & \
     python /opt/.fiftyone-venv/lib/python3.11/site-packages/fiftyone/server/main.py --port 5151"]
 
 
