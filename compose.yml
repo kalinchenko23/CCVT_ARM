@@ -466,7 +466,7 @@ services:
       - fiftyone_db:/fiftyone/db
       - fiftyone_dataset_zoo:/root/dataset_zoo
       - fiftyone_model_zoo:/fiftyone/zoo/models
-      - jupyter_artifacts:/root/artifacts
+      - mlflow_artifacts_store:/root/artifacts
       - ./shared/recipes:/root/recipes   # Mount shared dataset directory, dockerfile is dependent on this
       - type: bind
         source: ${SOURCE_DATA_PATH:-./shared/data}
@@ -493,6 +493,7 @@ services:
       - MLFLOW_VERSION=${MLFLOW_VERSION:-v2.20.3}
       - MLFLOW_TRACKING_URI=http://mlflow-server:5000
       - MLFLOW_EXPERIMENT_NAME=${MLFLOW_EXPERIMENT_NAME:-CCVT_Experiments}
+      - GIT_PYTHON_REFRESH=quiet # For MLFlow-Ultralytics specific warning message
     restart: unless-stopped
 
   mlflow:
@@ -502,7 +503,7 @@ services:
       - mlflow_backend_store:/mlruns
       - mlflow_artifacts_store:/mlartifacts
     ports:
-      - 127.0.0.1:5000:5000
+      - 5000:5000
     command: mlflow server --dev --host 0.0.0.0 
     networks:
       cvat:
