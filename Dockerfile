@@ -9,15 +9,18 @@ ENV FIFTYONE_DEFAULT_DATASET_DIR=$FIFTYONE_DEFAULT_DATASET_DIR \
     FIFTYONE_DATASET_ZOO_DIR=$FIFTYONE_DATASET_ZOO_DIR
 
 # 5) Install packages, big packages seperately for caching advantage
-RUN pip install --upgrade pip 
-RUN pip install numpy==2.1.1
-RUN pip install jupyter==1.1.1
-RUN pip install umap-learn==0.5.7
-RUN pip install opencv-python==4.11.0.86
-RUN pip install torch==2.6.0
-RUN pip install torchvision==0.21.0
-RUN pip install ultralytics==8.3.84
-RUN pip install scikit-learn==1.6.1
+RUN pip install --upgrade pip && \
+    pip install --no-cache-dir \
+    numpy==2.1.1 \
+    jupyter==1.1.1 \
+    umap-learn==0.5.7 \
+    opencv-python==4.11.0.86 \
+    torch==2.6.0 \
+    torchvision==0.21.0 \
+    ultralytics==8.3.84 \
+    scikit-learn==1.6.1 \
+    mlflow-skinny==2.20.3 && \
+    rm -rf /root/.cache/pip
 
 # Install the required plugins (Optional: @jacobmarks/image-quality-issues/)
 RUN PLUGINS="@voxel51/annotation @voxel51/brain @voxel51/io @voxel51/plugins @voxel51/utils" && \
