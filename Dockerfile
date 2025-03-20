@@ -31,11 +31,16 @@ RUN fiftyone plugins download https://github.com/danielgural/clustering_algorith
 RUN fiftyone plugins download https://github.com/jacobmarks/image-deduplication-plugin
 RUN fiftyone plugins download https://github.com/ehofesmann/edit_label_attributes
 
+# Create tmp for jupyter notebook python multiprocess artifacts
+RUN mkdir -p /tmp && chmod 1777 /tmp
+ENV TMPDIR=/tmp
+
 # Expose ports for FiftyOne and Jupyter
 EXPOSE 5151 8888
 
 # 9) Start both processes in the same container
-CMD ["sh", "-c", "jupyter notebook --no-browser --allow-root --ip=0.0.0.0 --port=8888 --NotebookApp.token='' --NotebookApp.password='' /root/recipes & \
+CMD ["sh", "-c", "jupyter notebook --no-browser --allow-root --ip=0.0.0.0 --port=8888 --NotebookApp.token='' --NotebookApp.password='' \
+    --NotebookApp.default_url='/lab' /root & \
     python /opt/.fiftyone-venv/lib/python3.11/site-packages/fiftyone/server/main.py --port 5151"]
 
 
