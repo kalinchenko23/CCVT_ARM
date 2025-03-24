@@ -419,6 +419,8 @@ services:
     build:  
       context: .
       dockerfile: Dockerfile.init
+      tags:
+        - cvat_init:${CVAT_VERSION:-v2.30.0}
     depends_on:
       - cvat_server
     environment:
