@@ -1,14 +1,10 @@
 # 1) Define build-time ARGs before FROM
-ARG FIFTYONE_VERSION=latest
+ARG FIFTYONE_VERSION=1.3.1
 
 # 2) Use the ARG in your base image
 FROM voxel51/fiftyone:${FIFTYONE_VERSION}
 
-# 4)  Convert those ARGs to ENV if you want them set inside the container at runtime
-ENV FIFTYONE_DEFAULT_DATASET_DIR=$FIFTYONE_DEFAULT_DATASET_DIR \
-    FIFTYONE_DATASET_ZOO_DIR=$FIFTYONE_DATASET_ZOO_DIR
-
-# 5) Install packages, big packages seperately for caching advantage
+# 3) Install packages, big packages seperately for caching advantage
 RUN pip install --upgrade pip && \
     pip install --no-cache-dir \
     numpy==2.1.1 \
