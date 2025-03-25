@@ -1,6 +1,4 @@
-import os
-import sys
-import json
+import os, sys, json, time
 from pathlib import Path
 from cvat_sdk import make_client
 from cvat_sdk.api_client.exceptions import NotFoundException
@@ -11,7 +9,7 @@ def main():
     user = os.getenv("DJANGO_SUPERUSER_USERNAME")
     password = os.getenv("DJANGO_SUPERUSER_PASSWORD")
     org_name = os.getenv("CVAT_ORG", "")
-    proj_name = os.getenv("CVAT_PROJ", "new_project")
+    proj_name = os.getenv("CVAT_PROJ", "default")
     label_file = Path("/home/django/labels.json")
 
     print(f"Target ORG name: {org_name}")
@@ -21,7 +19,13 @@ def main():
         if org_name:
             print("Checking organization...")
             # Look up organizations by slug
-            org_list, _ = client.api_client.organizations_api.list(slug=org_name)
+            for _ in range(6):
+                try:
+                    org_list, _ = client.api_client.organizations_api.list(slug=org_name)
+                    break
+                except Exception as e:
+                    print("Waiting for CVAT backend:", e)
+                    time.sleep(5)
             if not org_list.results:
                 print("Organization list is empty, creating a new one.")
                 print(f"Organization '{org_name}' not found. Creating it now.")
