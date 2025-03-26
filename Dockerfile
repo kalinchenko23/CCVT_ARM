@@ -8,7 +8,7 @@ FROM voxel51/fiftyone:${FIFTYONE_VERSION}
 COPY requirements.txt requirements.txt
 
 RUN pip install --upgrade pip && \
-    pip install -r --no-cache-dir requirements.txt && \
+    pip install -r requirements.txt --no-cache-dir && \
     rm -rf /root/.cache/pip
 
 # Install the required plugins (Optional: @jacobmarks/image-quality-issues/)
