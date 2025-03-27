@@ -1,25 +1,14 @@
 # 1) Define build-time ARGs before FROM
-ARG FIFTYONE_VERSION=latest
+ARG FIFTYONE_VERSION=1.3.1
 
 # 2) Use the ARG in your base image
 FROM voxel51/fiftyone:${FIFTYONE_VERSION}
 
-# 4)  Convert those ARGs to ENV if you want them set inside the container at runtime
-ENV FIFTYONE_DEFAULT_DATASET_DIR=$FIFTYONE_DEFAULT_DATASET_DIR \
-    FIFTYONE_DATASET_ZOO_DIR=$FIFTYONE_DATASET_ZOO_DIR
+# 3) Install packages, big packages seperately for caching advantage
+COPY requirements.txt requirements.txt
 
-# 5) Install packages, big packages seperately for caching advantage
 RUN pip install --upgrade pip && \
-    pip install --no-cache-dir \
-    numpy==2.1.1 \
-    jupyter==1.1.1 \
-    umap-learn==0.5.7 \
-    opencv-python==4.11.0.86 \
-    torch==2.6.0 \
-    torchvision==0.21.0 \
-    ultralytics==8.3.84 \
-    scikit-learn==1.6.1 \
-    mlflow-skinny==2.20.3 && \
+    pip install -r requirements.txt --no-cache-dir && \
     rm -rf /root/.cache/pip
 
 # Install the required plugins (Optional: @jacobmarks/image-quality-issues/)
@@ -30,9 +19,9 @@ RUN PLUGINS="@voxel51/annotation @voxel51/brain @voxel51/io @voxel51/plugins @vo
     done
 
 # Install community plugins
-RUN fiftyone plugins download https://github.com/danielgural/clustering_algorithms
-RUN fiftyone plugins download https://github.com/jacobmarks/image-deduplication-plugin
-RUN fiftyone plugins download https://github.com/ehofesmann/edit_label_attributes
+RUN fiftyone plugins download https://github.com/danielgural/clustering_algorithms && \
+    fiftyone plugins download https://github.com/jacobmarks/image-deduplication-plugin && \
+    fiftyone plugins download https://github.com/ehofesmann/edit_label_attributes
 
 # Create tmp for jupyter notebook python multiprocess artifacts
 RUN mkdir -p /tmp && chmod 1777 /tmp
