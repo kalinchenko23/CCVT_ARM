@@ -1,0 +1,51 @@
+metadata:
+  name: pth-ras-land-yolo8m
+  namespace: cvat
+  annotations:
+    name: Land Taxonomy YOLOv8 Medium - Test
+    type: detector
+    spec: |
+      [ { "id": 0, "name": "person", "type": "rectangle" },
+        { "id": 1, "name": "civ_vic", "type": "rectangle" },
+        { "id": 2, "name": "mil_vic", "type": "rectangle" }
+      ]
+
+spec:
+  description: YOLOv8 Medium finetuned on Existing land domain data from RAS-TacML optimized for GPU
+  runtime: 'python:3.10'
+  handler: main:handler
+  eventTimeout: 30s
+  debug: true
+  build:
+    image: cvat.pth.ras.land.yolov8m:test-gpu
+    baseImage: python:3.10-slim
+    directives:
+      preCopy:
+      # set NVIDIA container runtime settings
+        - kind: USER
+          value: root
+        - kind: RUN
+          value: apt update && apt install --no-install-recommends -y wget libgl1 libglib2.0-0
+        - kind: RUN
+          value: pip install --no-cache-dir ultralytics pyyaml pillow opencv-python
+        - kind: WORKDIR
+          value: /opt/nuclio
+
+  triggers:
+    myHttpTrigger:
+      maxWorkers: 1
+      kind: 'http'
+      workerAvailabilityTimeoutMilliseconds: 10000
+      attributes:
+        maxRequestBodySize: 33554432 # 32MB
+
+  resources:
+    limits:
+      nvidia.com/gpu: 1
+
+  platform:
+    attributes:
+      restartPolicy:
+        name: always
+        maximumRetryCount: 3
+      mountMode: volume
