@@ -10,14 +10,11 @@ sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin 
 # Test Docker installation
 sudo docker run hello-world
 
-#nuctl installation to enable CVAT AI annotation tool - serverless functions
-curl -s https://api.github.com/repos/nuclio/nuclio/releases/latest \
-			| grep -i "browser_download_url.*nuctl.*$(uname)" \
-			| cut -d : -f 2,3 \
-			| tr -d \" \
-			| wget -O nuctl -qi - && chmod +x nuctl
+# nuctl installation to enable CVAT AI annotation tool - serverless functions
+wget https://github.com/nuclio/nuclio/releases/download/1.13.8/nuctl-1.13.8-linux-amd64
+sudo chmod +x nuctl-1.13.8-linux-amd64
 
-sudo mv nuctl /usr/local/bin
+sudo mv nuctl-linux-amd64 /usr/local/bin/nuctl
 
 # nvidia-container-toolkit installation to enable gpus on the docker containers
 curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg \
