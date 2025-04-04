@@ -16,7 +16,7 @@ spec:
       value: /opt/nuclio/trans-t
 
   build:
-    image: cvat.pth.dschoerk.transt:latest-gpu
+    image: cvat.autoannot.pth.dschoerk.transt:latest-gpu
     baseImage: nvidia/cuda:11.7.1-devel-ubuntu20.04
 
     directives:
@@ -30,7 +30,7 @@ spec:
                 python-is-python3 \
                 python3 \
                 python3-pip \
-              && rm -rf /var/lib/apt/lists/*
+              && rm -rf /var/cache/apt/* /var/lib/apt/lists/*
         - kind: WORKDIR
           value: /opt/nuclio
         - kind: RUN
@@ -40,7 +40,8 @@ spec:
             pip install \
               jsonpickle opencv-python-headless \
               torch==1.7.1+cu110 torchvision==0.8.2+cu110 \
-              --extra-index-url https://download.pytorch.org/whl/cu110
+              --extra-index-url https://download.pytorch.org/whl/cu110 \
+              && rm -rf /root/.cache/pip
         - kind: ADD
           value: https://drive.google.com/uc?id=1Pq0sK-9jmbLAVtgB9-dPDc2pipCxYdM5 /transt.pth
 

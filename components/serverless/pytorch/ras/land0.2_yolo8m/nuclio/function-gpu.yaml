@@ -17,7 +17,7 @@ spec:
   eventTimeout: 30s
   debug: true
   build:
-    image: cvat.pth.ras.land.yolov8m:test-gpu
+    image: cvat.autoannot.pth.ras.land.yolov8m:test-gpu
     baseImage: python:3.10-slim
     directives:
       preCopy:
@@ -25,9 +25,9 @@ spec:
         - kind: USER
           value: root
         - kind: RUN
-          value: apt update && apt install --no-install-recommends -y wget libgl1 libglib2.0-0
+          value: apt update && apt install --no-install-recommends -y wget libgl1 libglib2.0-0 && rm -r /var/cache/apt/* /var/lib/apt/lists/*
         - kind: RUN
-          value: pip install --no-cache-dir ultralytics pyyaml pillow opencv-python
+          value: pip install --no-cache-dir ultralytics pyyaml pillow opencv-python-headless && rm -rf /root/.cache/pip
         - kind: WORKDIR
           value: /opt/nuclio
 

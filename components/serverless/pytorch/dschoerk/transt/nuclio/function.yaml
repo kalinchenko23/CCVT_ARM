@@ -40,7 +40,8 @@ spec:
             pip install \
               jsonpickle opencv-python-headless \
               torch==1.7.1+cpu torchvision==0.8.2+cpu \
-              --extra-index-url https://download.pytorch.org/whl/cpu
+              --extra-index-url https://download.pytorch.org/whl/cpu \
+              && rm -rf /root/.cache/pip
         - kind: ADD
           value: https://drive.google.com/uc?id=1Pq0sK-9jmbLAVtgB9-dPDc2pipCxYdM5 /transt.pth
 

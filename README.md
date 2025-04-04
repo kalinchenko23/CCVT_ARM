@@ -121,17 +121,30 @@ Remove-Item Env:CVAT_HOST
 ### CVAT AI features
 You must deploy a model as a nuclio function in order for CVAT to use it. Examples for several model types are located in the serverless directory. These models can be run on cpu or GPU but note that GPU setups are more resource intesive and may require additional configuration of your system to support. Please refer to the [CVAT documentation](https://docs.cvat.ai/docs/administration/advanced/installation_automatic_annotation/) for addtional info.<br>
 
+#### Prerequisites:
+**IMPORTANT:** In order to run the `nuclio` serverless functions, your machine must have the Nuclio CLI `nuctl` as well as `nvidia-container-toolkit` installed. You can install them using the `ubuntu-setup.sh` script (which also includes a fresh `docker` installation with the assumption that the installation is on a pristine instance).You can alternatively use the provided deployment helper scripts as outlined in the [CVAT docs](https://docs.cvat.ai/docs/administration/advanced/installation_automatic_annotation/).:
 ```bash
-# start CCVT with the CVAT AI Feature containers
-docker compose -f compose.yml -f compose.serverless.yml up -d
-
-#Stop CCVT with the CVAT AI Feature containers
-docker compose -f compose.yml -f compose.serverless.yml down
+./ubuntu-setup.sh
 ```
 
-> **IMPORTANT:** You must install the nuclio command line to use the provided deployment helper scripts as outlined in the [CVAT docs](https://docs.cvat.ai/docs/administration/advanced/installation_automatic_annotation/).
+After the script completes running, you should be able to run the following command with the same version:
+```bash
+nuctl version
+Client version:
+"Label: 1.13.8, Git commit: 8fd12af2f058bad7fe9a69ad6c2d7ce7c3dce25d, OS: linux, Arch: amd64, Go version: go1.21.7"
+```
 
+Now, you can start up CCVT as you would normally.
 
+```bash
+# start CCVT with the CVAT AI Feature containers
+docker compose up -d
+
+#Stop CCVT with the CVAT AI Feature containers
+docker compose down
+```
+
+Now, you can deploy specific vision models to act as AI tools with the commands below. The recommended tools to get you started are `pytorch/dschoerk/transt` and `pytorch/facebookresearch/sam`:
 ```bash
 ### Example on how to deploy functions to CVAT. 
 # navigate to CVAT serverless directory
@@ -141,10 +154,10 @@ cd components/serverless
 chmod +x deploy_cpu.sh deploy_gpu.sh
 
 # deploy a function to cpu or gpu. Note that the path structure is important for the scripts in the form of {model-type}/{author}/{model}.
-./deploy_cpu.sh onnx/WongKinYiu/yolov7
-./deploy_gpu.sh onnx/WongKinYiu/yolov7
+./deploy_cpu.sh pytorch/dschoerk/transt pytorch/facebookresearch/sam
+./deploy_gpu.sh pytorch/dschoerk/transt pytorch/facebookresearch/sam
 
-# deploy all all available functions to cpu or gpu
+# (Optional) deploy all all available functions to cpu or gpu
 ./deploy_cpu.sh 
 ./deploy_gpu.sh 
 ```
