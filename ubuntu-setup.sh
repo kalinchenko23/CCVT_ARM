@@ -22,7 +22,7 @@ sudo docker run hello-world
 wget https://github.com/nuclio/nuclio/releases/download/1.13.8/nuctl-1.13.8-linux-amd64
 sudo chmod +x nuctl-1.13.8-linux-amd64
 
-sudo mv nuctl-linux-amd64 /usr/local/bin/nuctl
+sudo mv nuctl-1.13.8-linux-amd64 /usr/local/bin/nuctl
 
 # nvidia-container-toolkit installation to enable gpus on the docker containers
 curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg \
