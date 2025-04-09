@@ -1,51 +1,88 @@
-# Docker Engine install using apt
-# Add Docker's official GPG key:
-sudo apt-get update
-sudo apt-get install ca-certificates curl
-sudo install -m 0755 -d /etc/apt/keyrings
-sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
-sudo chmod a+r /etc/apt/keyrings/docker.asc
 
-# Add the repository to Apt sources:
-echo \
-  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
-  $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}") stable" | \
-  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-sudo apt-get update
+echo "⌛ Checking for existing CCVT dependencies..."
+if ! command -v docker &> /dev/null; then
+  echo "🛠️ Docker not found. Installing..."
+  # Docker installation commands
+  sudo apt-get update
+  sudo apt-get install ca-certificates curl
+  sudo install -m 0755 -d /etc/apt/keyrings
+  sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+  sudo chmod a+r /etc/apt/keyrings/docker.asc
 
-# Install Docker packages
-sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-# Test Docker installation
-sudo docker run hello-world
+  # Add the repository to Apt sources:
+  echo \
+    "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
+    $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}") stable" | \
+    sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+  sudo apt-get update
 
-# nuctl installation to enable CVAT AI annotation tool - serverless functions
-wget https://github.com/nuclio/nuclio/releases/download/1.13.8/nuctl-1.13.8-linux-amd64
-sudo chmod +x nuctl-1.13.8-linux-amd64
+  # Install Docker packages
+  sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+  # Test Docker installation
+  sudo docker run hello-world
 
-sudo mv nuctl-1.13.8-linux-amd64 /usr/local/bin/nuctl
+  # Add user to docker group -> should no longer need sudo cmd
+  sudo groupadd docker
+  sudo usermod -aG docker $USER
+  newgrp docker
+  echo "✅ Docker (and extensions) installed successfully."
+else
+    echo "✅ Docker is already installed."
+fi
 
-# Nvidia CUDA Toolkit install
-wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-ubuntu2204.pin
-sudo mv cuda-ubuntu2204.pin /etc/apt/preferences.d/cuda-repository-pin-600
-wget https://developer.download.nvidia.com/compute/cuda/12.8.1/local_installers/cuda-repo-ubuntu2204-12-8-local_12.8.1-570.124.06-1_amd64.deb
-sudo dpkg -i cuda-repo-ubuntu2204-12-8-local_12.8.1-570.124.06-1_amd64.deb
-sudo cp /var/cuda-repo-ubuntu2204-12-8-local/cuda-*-keyring.gpg /usr/share/keyrings/
-sudo apt-get update
-sudo apt-get -y install cuda-toolkit-12-8
+if ! command -v nuctl &> /dev/null; then
+  echo "🛠️ Nuclio CLI not found. Installing..."
+  # nuctl installation to enable CVAT AI annotation tool - serverless functions
+  wget https://github.com/nuclio/nuclio/releases/download/1.13.8/nuctl-1.13.8-linux-amd64
+  sudo chmod +x nuctl-1.13.8-linux-amd64
 
-# Add CUDA Toolkit to PATH
-echo 'export PATH=/usr/local/cuda-12.8/bin:$PATH' >> ~/.bashrc
-echo 'export LD_LIBRARY_PATH=/usr/local/cuda-12.8/lib64:$LD_LIBRARY_PATH' >> ~/.bashrc
-source ~/.bashrc
+  sudo mv nuctl-1.13.8-linux-amd64 /usr/local/bin/nuctl
+  echo "✅ Nuclio CLI installed successfully."
+else
+  echo "✅ Nuclio CLI is already installed."
+fi
 
-#Nvidia Driver Install
-sudo apt-get install -y nvidia-open
+if ! command -v nvidia-smi &> /dev/null; then
+  echo "NVIDIA drivers not found. Installing..."
+  # NVIDIA drivers installation commands
+  sudo apt-get install -y nvidia-open
+  echo "✅ NVIDIA drivers installed successfully."
+else
+  echo "✅ NVIDIA drivers are already installed."
+fi
 
-# nvidia-container-toolkit installation to enable gpus on the docker containers
-curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg \
-  && curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | \
-    sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | \
-    sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
+if ! command -v nvcc &> /dev/null; then
+  echo "🛠️ CUDA Toolkit not found. Installing..."
+  # Nvidia CUDA Toolkit install
+  wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86_64/cuda-ubuntu2204.pin
+  sudo mv cuda-ubuntu2204.pin /etc/apt/preferences.d/cuda-repository-pin-600
+  wget https://developer.download.nvidia.com/compute/cuda/12.8.1/local_installers/cuda-repo-ubuntu2204-12-8-local_12.8.1-570.124.06-1_amd64.deb
+  sudo dpkg -i cuda-repo-ubuntu2204-12-8-local_12.8.1-570.124.06-1_amd64.deb
+  sudo cp /var/cuda-repo-ubuntu2204-12-8-local/cuda-*-keyring.gpg /usr/share/keyrings/
+  sudo apt-get update
+  sudo apt-get -y install cuda-toolkit-12-8
+  
+  # Add CUDA Toolkit to PATH
+  echo 'export PATH=/usr/local/cuda-12.8/bin:$PATH' >> ~/.bashrc
+  echo 'export LD_LIBRARY_PATH=/usr/local/cuda-12.8/lib64:$LD_LIBRARY_PATH' >> ~/.bashrc
+  source ~/.bashrc
+  echo "✅ CUDA Toolkit installed successfully."
+else
+  echo "✅ CUDA Toolkit is already installed."
+fi
 
-sudo apt-get update
-sudo apt-get install -y nvidia-container-toolkit
+if ! dpkg-query -W nvidia-container-toolkit &> /dev/null; then
+  echo "🛠️ NVIDIA Container Toolkit not found. Installing..."
+  # nvidia-container-toolkit installation to enable gpus on the docker containers
+  curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg \
+    && curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | \
+      sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | \
+      sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
+
+  sudo apt-get update
+  sudo apt-get install -y nvidia-container-toolkit
+  echo "✅ NVIDIA Container Toolkit installed successfully."
+else
+  echo "✅ NVIDIA Container Toolkit is already installed."
+fi
+ echo "🎉 All CCVT dependencies have been installed/verified! Ending install script now."
