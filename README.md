@@ -50,12 +50,16 @@ Before you begin, ensure the following software is installed on your system:
    iii. [warning] The container versions and fiftyOne environment variables are also stored in the .env file. Changing these may result in unexpected behavior.
 
 ## Using the Toolkit
-Once the repository is set up and the `.env` file is updated, build and start the toolkit with the following command from the base directory:
+Once the repository is set up and the `.env` file is updated, build and start the full toolkit with the following command from the base directory:
 ```bash
-docker compose up -d
+docker compose --profile full up -d
 ```
 The first time this command is run it will build the container that hosts the fiftyOne app and the jupyter server. If you'd like to rebuild the container later, you can use the "--build command". These two services are coupled because some features of fiftyOne must be used in code. 
 
+If you only want to use the Fiftyone app with it's companion jupyter server, but not CVAT and MLFlow, simply take out the `--profile` flag:
+```bash
+docker compose up -d
+```
 ---
 ### Localhost Ports for Applications
 After starting the toolkit, you can access the following applications on your local machine:
@@ -69,6 +73,11 @@ After starting the toolkit, you can access the following applications on your lo
 
 ### Stopping the Toolkit
 Stop the toolkit using the command below. Stopping via docker desktop can be unpredictable.
+```bash
+docker compose --profile full down
+```
+
+If you started the service without the `--profile` flag, match the flag in the `down` command as well:
 ```bash
 docker compose down
 ```
@@ -122,7 +131,7 @@ Remove-Item Env:CVAT_HOST
 You must deploy a model as a nuclio function in order for CVAT to use it. Examples for several model types are located in the serverless directory. These models can be run on cpu or GPU but note that GPU setups are more resource intesive and may require additional configuration of your system to support. Please refer to the [CVAT documentation](https://docs.cvat.ai/docs/administration/advanced/installation_automatic_annotation/) for addtional info.<br>
 
 #### Prerequisites:
-**IMPORTANT:** In order to run the `nuclio` serverless functions, your machine must have the Nuclio CLI `nuctl` as well as `nvidia-container-toolkit` installed. You can install them using the `ubuntu-setup.sh` script (which also includes a fresh `docker` installation with the assumption that the installation is on a pristine instance).You can alternatively use the provided deployment helper scripts as outlined in the [CVAT docs](https://docs.cvat.ai/docs/administration/advanced/installation_automatic_annotation/).:
+**IMPORTANT:** In order to run the `nuclio` serverless functions, your machine must have the Nuclio CLI `nuctl` as well as `nvidia-container-toolkit` along with other NVIDIA dependencies such as `nvidia-driver` and `cuda-toolkit` installed. You can install them using the `ubuntu-setup.sh` script (which also includes a fresh `docker` installation with the assumption that the installation is on a clean instance).You can alternatively use the provided deployment helper scripts as outlined in the [CVAT docs](https://docs.cvat.ai/docs/administration/advanced/installation_automatic_annotation/).:
 ```bash
 ./ubuntu-setup.sh
 ```
@@ -138,10 +147,10 @@ Now, you can start up CCVT as you would normally.
 
 ```bash
 # start CCVT with the CVAT AI Feature containers
-docker compose up -d
+docker compose --profile full up -d
 
 #Stop CCVT with the CVAT AI Feature containers
-docker compose down
+docker compose --profile full down
 ```
 
 Now, you can deploy specific vision models to act as AI tools with the commands below. The recommended tools to get you started are `pytorch/dschoerk/transt` and `pytorch/facebookresearch/sam`:
