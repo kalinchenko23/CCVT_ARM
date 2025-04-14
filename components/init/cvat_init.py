@@ -18,7 +18,7 @@ def main():
 
     with make_client(server_url, credentials=(user, password)) as client:
         if org_name:
-            print("⌛ Checking organization...")
+            print("\n⌛ Checking organization...")
             # Look up organizations by slug
             for _ in range(6):
                 try:
@@ -34,18 +34,17 @@ def main():
                 org_slug = created_org.slug
                 print(f"✅ Created organization '{org_slug}'")
             else:
-                print(org_list.results, org_list.results[0])
-                org_slug = org_list.results[0].slug
-                if org_slug == org_name: print(f"✅ Organization '{org_slug}' is already present.")
-                else:
+                org_slug = next((o.slug for o in org_list.results if o.slug == org_name), None)
+                if not org_slug:
                     print(f"🚧 Organization '{org_name}' not found. Creating it now.")
                     org_req = OrganizationWriteRequest(slug=org_name, name=org_name, contact={})
                     created_org, _ = client.api_client.organizations_api.create(org_req)
                     org_slug = created_org.slug
-                    print(f"✅ Created organization '{org_slug}'")
+                    print(f"✅ Created organization '{org_slug}'\n")
+                else: print(f"✅ Organization '{org_slug}' is already present.")
             client.organization_slug = org_slug
 
-        print("⌛ Checking for projects...")
+        print("\n⌛ Checking for projects...")
         domains = ['air', 'land', 'sea']
         projects = client.projects.list()
         for idx, domain in enumerate(domains):
@@ -60,7 +59,7 @@ def main():
                 with label_file.open() as f:
                     labels_data = json.load(f)
                 client.projects.create({"name":proj_name_domain, "labels":labels_data})
-                print(f"✅ Created project '{proj_name_domain}'.")
+                print(f"✅ Created project '{proj_name_domain}'.\n")
             else:
                 print(f"✅ Project '{proj_name_domain}' is already present.")
     
