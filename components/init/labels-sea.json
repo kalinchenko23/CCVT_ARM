@@ -160,5 +160,20 @@
     "type": "rectangle",
     "color": "#F1C40F",
     "attributes": []
+  },
+  {
+    "name": "naval_vessel",
+    "type": "rectangle",
+    "attributes": []
+  },
+  {
+    "name": "commercial_vessel",
+    "type": "rectangle",
+    "attributes": []
+  },
+  {
+    "name": "watercraft_misc",
+    "type": "rectangle",
+    "attributes": []
   }
 ]

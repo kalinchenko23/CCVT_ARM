@@ -94,5 +94,20 @@
     "type": "rectangle",
     "color": "#2874A6",
     "attributes": []
+  },
+  {
+    "name": "fixed_wing_Aircraft",
+    "type": "rectangle",
+    "attributes": []
+  },
+  {
+    "name": "rotary_wing_aircraft",
+    "type": "rectangle",
+    "attributes": []
+  },
+  {
+    "name": "aircraft_misc",
+    "type": "rectangle",
+    "attributes": []
   }
 ]
