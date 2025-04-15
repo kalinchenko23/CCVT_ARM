@@ -1,10 +1,10 @@
-# 1) Define build-time ARGs before FROM
+# Define build-time ARGs before FROM
 ARG FIFTYONE_VERSION=1.4.1
 
-# 2) Use the ARG in your base image
+# Use the ARG in your base image
 FROM voxel51/fiftyone:${FIFTYONE_VERSION}
 
-# 3) Install packages, big packages seperately for caching advantage
+# Install packages, big packages seperately for caching advantage
 COPY requirements.txt requirements.txt
 
 RUN pip install --upgrade pip && \
@@ -26,6 +26,9 @@ RUN fiftyone plugins download https://github.com/danielgural/clustering_algorith
 # Create tmp for jupyter notebook python multiprocess artifacts
 RUN mkdir -p /tmp && chmod 1777 /tmp
 ENV TMPDIR=/tmp
+
+# manually set the ultralytics default directory settings
+RUN yolo settings datasets_dir='/root/export' weights_dir='/root/artifacts/weights' runs_dir='/root/artifacts/runs'
 
 # Expose ports for FiftyOne and Jupyter
 EXPOSE 5151 8888
