@@ -1,5 +1,5 @@
 # 1) Define build-time ARGs before FROM
-ARG FIFTYONE_VERSION=1.3.1
+ARG FIFTYONE_VERSION=1.4.1
 
 # 2) Use the ARG in your base image
 FROM voxel51/fiftyone:${FIFTYONE_VERSION}
