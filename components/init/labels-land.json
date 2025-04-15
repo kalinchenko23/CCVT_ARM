@@ -141,6 +141,11 @@
     "attributes": []
   },
   {
+    "name": "track_tank",
+    "type": "rectangle",
+    "attributes": []
+  },
+  {
     "name": "track_mbt",
     "type": "rectangle",
     "color": "#707B7C",
