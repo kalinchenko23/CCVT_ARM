@@ -6,12 +6,6 @@
     "attributes": []
   },
   {
-    "name": "bus",
-    "type": "rectangle",
-    "color": "#2ecc71",
-    "attributes": []
-  },
-  {
     "name": "pickup_truck",
     "type": "rectangle",
     "color": "#27ae60",
