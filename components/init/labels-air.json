@@ -1,0 +1,113 @@
+[
+  {
+    "name": "bomber_aircraft",
+    "type": "rectangle",
+    "color": "#3df53d",
+    "attributes": []
+  },
+  {
+    "name": "fueler_aircraft",
+    "type": "rectangle",
+    "color": "#2ecc71",
+    "attributes": []
+  },
+  {
+    "name": "transport_aircraft",
+    "type": "rectangle",
+    "color": "#27ae60",
+    "attributes": []
+  },
+  {
+    "name": "commercial_airliner",
+    "type": "rectangle",
+    "color": "#239b56",
+    "attributes": []
+  },
+  {
+    "name": "light_util_aircraft",
+    "type": "rectangle",
+    "color": "#BB8FCE",
+    "attributes": []
+  },
+  {
+    "name": "fighter_aircraft",
+    "type": "rectangle",
+    "color": "#AF7AC5",
+    "attributes": []
+  },
+  {
+    "name": "fix_wing_uas",
+    "type": "rectangle",
+    "color": "#9B59B6",
+    "attributes": []
+  },
+  {
+    "name": "mil_atk_helicopter",
+    "type": "rectangle",
+    "color": "#F7DC6F",
+    "attributes": []
+  },
+  {
+    "name": "mil_util_helicopter",
+    "type": "rectangle",
+    "color": "#F8C471",
+    "attributes": []
+  },
+  {
+    "name": "civ_helicopter",
+    "type": "rectangle",
+    "color": "#F5B041",
+    "attributes": []
+  },
+  {
+    "name": "quadcopter",
+    "type": "rectangle",
+    "color": "#DC7633",
+    "attributes": []
+  },
+  {
+    "name": "multicopter",
+    "type": "rectangle",
+    "color": "#85C1E9",
+    "attributes": []
+  },
+  {
+    "name": "large_fix_wing_aircraft",
+    "type": "rectangle",
+    "color": "#5DADE2",
+    "attributes": []
+  },
+  {
+    "name": "small_fix_wing_aircraft",
+    "type": "rectangle",
+    "color": "#3498DB",
+    "attributes": []
+  },
+  {
+    "name": "helicopter",
+    "type": "rectangle",
+    "color": "#2E86C1",
+    "attributes": []
+  },
+  {
+    "name": "rotary_wing_uas",
+    "type": "rectangle",
+    "color": "#2874A6",
+    "attributes": []
+  },
+  {
+    "name": "fixed_wing_Aircraft",
+    "type": "rectangle",
+    "attributes": []
+  },
+  {
+    "name": "rotary_wing_aircraft",
+    "type": "rectangle",
+    "attributes": []
+  },
+  {
+    "name": "aircraft_misc",
+    "type": "rectangle",
+    "attributes": []
+  }
+]

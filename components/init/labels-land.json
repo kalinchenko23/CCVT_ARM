@@ -6,12 +6,6 @@
     "attributes": []
   },
   {
-    "name": "bus",
-    "type": "rectangle",
-    "color": "#2ecc71",
-    "attributes": []
-  },
-  {
     "name": "pickup_truck",
     "type": "rectangle",
     "color": "#27ae60",
@@ -48,6 +42,16 @@
     "attributes": []
   },
   {
+    "name": "flatbed_trailer",
+    "type": "rectangle",
+    "attributes": []
+  },
+  {
+    "name": "box_trailer",
+    "type": "rectangle",
+    "attributes": []
+  },
+  {
     "name": "tanker_truck",
     "type": "rectangle",
     "color": "#F8C471",
@@ -60,19 +64,30 @@
     "attributes": []
   },
   {
+    "name": "bus",
+    "type": "rectangle",
+    "attributes": []
+  },
+  {
     "name": "semi_truck",
     "type": "rectangle",
     "color": "#DC7633",
     "attributes": []
   },
   {
-    "name": "light_utility_vic",
+    "name": "light_tactical_vic",
     "type": "rectangle",
     "color": "#85C1E9",
     "attributes": []
   },
   {
-    "name": "light_armored_vic",
+    "name": "light_util_vic",
+    "type": "rectangle",
+    "color": "#85C1E9",
+    "attributes": []
+  },
+  {
+    "name": "light_combat_vic",
     "type": "rectangle",
     "color": "#5DADE2",
     "attributes": []
@@ -126,6 +141,11 @@
     "attributes": []
   },
   {
+    "name": "track_tank",
+    "type": "rectangle",
+    "attributes": []
+  },
+  {
     "name": "track_mbt",
     "type": "rectangle",
     "color": "#707B7C",
@@ -168,15 +188,49 @@
     "attributes": []
   },
   {
+    "name": "wheel_civ_vic",
+    "type": "rectangle",
+    "attributes": []
+  },
+  {
+    "name": "towed_equipment",
+    "type": "rectangle",
+    "attributes": []
+  },
+  {
+    "name": "wheel_logistic_vic",
+    "type": "rectangle",
+    "attributes": []
+  },
+  {
+    "name": "wheel_tactical_vic",
+    "type": "rectangle",
+    "attributes": []
+  },
+  {
     "name": "wheel_misc",
     "type": "rectangle",
-    "color": "#1B4F72",
     "attributes": []
   },
   {
     "name": "track_misc",
     "type": "rectangle",
     "color": "#616A6B",
+    "attributes": []
+  },
+  {
+    "name": "track_combat_vic",
+    "type": "rectangle",
+    "attributes": []
+  },
+  {
+    "name": "track_earthmover",
+    "type": "rectangle",
+    "attributes": []
+  },
+  {
+    "name": "track_util_vic",
+    "type": "rectangle",
     "attributes": []
   },
   {

@@ -1,4 +1,5 @@
 
+echo "▶️ Beginning environment setup for CCVT installation."
 echo "⌛ Checking for existing CCVT dependencies..."
 if ! command -v docker &> /dev/null; then
   echo "🛠️ Docker not found. Installing..."

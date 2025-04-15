@@ -30,7 +30,9 @@ services:
       "
     volumes:
       - ./components/init/cvat_init.py:/home/django/cvat_init.py
-      - ./components/init/labels.json:/home/django/labels.json  # Mount the labels file
+      - ./components/init/labels-air.json:/home/django/labels-air.json  # Mount the labels file
+      - ./components/init/labels-land.json:/home/django/labels-land.json  # Mount the labels file
+      - ./components/init/labels-sea.json:/home/django/labels-sea.json  # Mount the labels file
       - ./components/init/wait-for-it.sh:/home/django/wait-for-it.sh  # Mount the wait-for-it script
     networks:
       - cvat
