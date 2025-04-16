@@ -85,7 +85,7 @@ services:
       - FIFTYONE_CVAT_USERNAME=${DJANGO_SUPERUSER_USERNAME}
       - FIFTYONE_CVAT_PASSWORD=${DJANGO_SUPERUSER_PASSWORD}
       # Jupyter Notebook-MLFlow Integration
-      - MLFLOW_VERSION=${MLFLOW_VERSION:-v2.20.3}
+      - MLFLOW_VERSION=${MLFLOW_VERSION:-v2.21.3}
       - MLFLOW_TRACKING_URI=http://mlflow-server:5000
       - MLFLOW_EXPERIMENT_NAME=${MLFLOW_EXPERIMENT_NAME:-CCVT_Experiments}
       - GIT_PYTHON_REFRESH=quiet # For MLFlow-Ultralytics specific warning message
@@ -93,7 +93,7 @@ services:
 
   mlflow:
     profiles: ["full"]
-    image: ghcr.io/mlflow/mlflow:${MLFLOW_VERSION:-v2.20.3} # Official MLflow Docker image
+    image: ghcr.io/mlflow/mlflow:${MLFLOW_VERSION:-v2.21.3} # Official MLflow Docker image
     container_name: mlflow
     volumes:
       - mlflow_backend_store:/mlruns
