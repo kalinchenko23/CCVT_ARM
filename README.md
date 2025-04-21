@@ -66,7 +66,7 @@ chmod +x ubuntu-setup.sh
 
    iii. **Warning**: The container versions and FiftyOne environment variables are also stored in the .env file. Changing these may result in unexpected behavior.
 
-## Starting / Stopping CCVT
+## 3. Starting / Stopping CCVT
 
 Once the repository is set up and the `.env` file is updated, build/start and stop the full toolkit with the following command from the base directory:
 
@@ -119,7 +119,7 @@ After starting the toolkit, you can access the following applications on your lo
 
 ---
 
-## Advanced CVAT Features
+## 4. Advanced CVAT Features
 
 ### Expose CVAT to LAN for Collaborative Labelling
 
@@ -210,13 +210,13 @@ The FiftyOne instance on CCVT comes with a suite of pre-installed custom plugins
 
 Checkout the [wiki page](https://web.git.mil/ai2c/robotics-and-autonomous-systems/tactical-machine-learning/CCVT/-/wikis/home/Fiftyone_Plugins_Guide) for more details.
 
-## Contributing
+## 5. Contributing
 
 Check out the [developer workflow guide](https://web.git.mil/ai2c/robotics-and-autonomous-systems/tactical-machine-learning/CCVT/-/wikis/home/Repository_Workflow_Guide) if you are interested in contributing!
 
 We invite contributions to improve this toolkit and to collectively develop better base models that can serve as a stronger starting point for all our efforts. Together, we can build a more robust community resource for advancing computer vision.
 
-## Licensing
+## 6. Licensing
 
 CCVT is provided as-is, without any warranty or guarantee. While the toolkit integrates and facilitates the use of powerful open-source tools, users should validate it for their own requirements and use it at their own risk.  
 
