@@ -10,7 +10,7 @@ Before you begin, ensure the following software is installed on your system. Ins
 - [**Docker**](https://docs.docker.com/get-docker/): Installing [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) will be the easiest for **Windows** users - it also handles the `Docker Compose` installation implicitly as well. Confirm with the `docker version` command in terminal after installation.
 - [**Docker Compose**](https://docs.docker.com/compose/install/): Confirm with the `docker compose version` command in terminal after installation.
 
-If using Windows, you may use the `windows-setup.ps1` script to install the prerequisites above:
+If using Windows, you may use the `windows-setup.ps1` script in Powershell to install the prerequisites above:
 
 ```powershell
 .\windows-setup.ps1
@@ -23,7 +23,7 @@ chmod +x ubuntu-setup.sh
 ./ubuntu-setup.sh
 ```
 
-***Docker Desktop Notes***: Windows users encountering a `WSL Integration error` can go to `Docker Desktop GUI -> Settings -> Resources -> WSL Integration` and toggle the `Enable integration with addtitional distros`.
+***Docker Desktop Notes***: Windows / WSL users encountering a `WSL Integration error` can go to `Docker Desktop GUI -> Settings -> Resources -> WSL Integration` and toggle the `Enable integration with addtitional distros`.
 
 ## 2. Setup
 
@@ -104,7 +104,7 @@ After starting the toolkit, you can access the following applications on your lo
 
 ### Workflow
 
-**The basic workflow of CCVT is as follow:**
+**The basic workflow of CCVT is shown below. Checkout the [New User Guide](shared/recipes/data_processing.ipynb) notebook for a tutorial of the workflow.**
 
 1. Import data into fiftyone.
 2. Evaluate a base model on the uploaded data.
