@@ -1,31 +1,21 @@
 # CCVT - Community Computer Vision Toolkit
 
-CCVT is a docker based integration of open-source tools intended to accelrate computer vision projects. This toolkit enables you easily explore and refine your datasets and use them to rapidly retrain your AI models. CCVT works entirely on your local machine once setup, giving you the ability to support model fine tuning in field environments.
+CCVT is a docker based integration of open-source tools to accelerate computer vision projects. This toolkit enables exploration and refinement of datasets as well as rapid retraining of AI models. CCVT works entirely on your local machine, giving you the ability to support model fine-tuning in field environments. If you find this toolkit useful, please give it a star to help convince our leadership to maintain it!
 
-We invite contributions to improve this toolkit and to collectively develop better base models that can serve as a stronger starting point for all our efforts. Together, we can build a more robust community resource for advancing computer vision. If you find this toolkit useful, please give it a star to help convince our leadership to maintain it.
+## 1. Prerequisites
 
-**Disclaimer:**  
-CCVT is provided as-is, without any warranty or guarantee. While the toolkit integrates and facilitates the use of powerful open-source tools, users should validate it for their own requirements and use it at their own risk.  
+Before you begin, ensure the following software is installed on your system. Installation process may vary based on the operating system (OS):
 
-All included components—**FiftyOne**, **CVAT**, and **MLflow**—retain their original licenses. Please review their respective licenses to ensure compliance:
+- [**Git**](https://git-scm.com/downloads): Confirm with the `git version` command in terminal after installation.
+- [**Docker**](https://docs.docker.com/get-docker/): Installing [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) will be the easiest for **Windows** users - it also handles the `Docker Compose` installation implicitly as well. Confirm with the `docker version` command in terminal after installation.
+- [**Docker Compose**](https://docs.docker.com/compose/install/): Confirm with the `docker compose version` command in terminal after installation.
 
-- [FiftyOne License](https://github.com/voxel51/fiftyone/blob/main/LICENSE)  
-- [CVAT License](https://github.com/openvinotoolkit/cvat/blob/develop/LICENSE)  
-- [MLflow License](https://github.com/mlflow/mlflow/blob/master/LICENSE)  
+***Docker Desktop Notes***: Windows users encountering a `WSL Integration error` can go to `Docker Desktop GUI -> Settings -> Resources -> WSL Integration` and toggle the `Enable integration with addtitional distros`.
 
-By using this toolkit, you acknowledge and agree to the terms of these licenses.  
-
-## Prerequisites
-
-Before you begin, ensure the following software is installed on your system:
-
-- **Docker**: [Install Docker](https://docs.docker.com/get-docker/)
-- **Docker Compose**: [Install Docker Compose](https://docs.docker.com/compose/install/)
-
-## Setup
+## 2. Setup
 
 1. Clone the Repository
-   Start by cloning the repository to your local machine:
+   Start by cloning the repository to your local machine withe the command below:
 
    ```bash
    git clone https://sync.git.mil/ai2c/robotics-and-autonomous-systems/tactical-machine-learning/CCVT.git
@@ -33,9 +23,13 @@ Before you begin, ensure the following software is installed on your system:
    cd CCVT
    ```
 
-2. Update the `.env` File. The `.env` file contains configuration settings required for the toolkit.
+   You will be prompted to enter credentials. Use your `web.git.mil` personal access token if you already have one - if not, use the credentials below (`username: password`):
 
-   i. [Optional] Mount source and export data directories. This allows you to easily use an existing directory of data in CCVT as the source directory and a export directory to easily retreive artifacts created in CCVT. The source directory is read-only by default to prevent accidental data deletion. The examples show the filepath to connect directories located on a windows desktop when running CCVT from WSL.
+   - `experiment: EhVQHWYz4SzNbFg_Rnq5`
+
+2. Update the `.env` file for required CCVT configuration updates.
+
+   i. We **strongly** recommend that users mount their existing data directories to the `source` and `export` directories. This allows you to easily use existing data and retreive artifacts created in CCVT without the messiness of `git` getting in the way. The `source` directory is read-only by default to prevent accidental data deletion. The examples show the filepath to mount Windows-native directories when running CCVT from WSL.
 
    ```bash
    # Path to source data directory (default: read-only)
@@ -46,10 +40,10 @@ Before you begin, ensure the following software is installed on your system:
    EXPORT_DATA_PATH=/mnt/c/Users/<your-username>/Desktop/CCVT/EXPORT/
    ```
 
-   ii.  This seeds a superuser account in the local CVAT, along with an initial organization and project, and provdies those credentials to fiftyOne to integrate the two applications. Open the `.env` file in a text editor and update the following values:
+   ii.  This section seeds a superuser account in the local CVAT, along with an initial organization and project, and provdies those credentials to fiftyOne to integrate the two applications.
 
    ```bash
-   # Superuser credentials for CVAT
+   ### CVAT Settings
    DJANGO_SUPERUSER_USERNAME=your_username
    DJANGO_SUPERUSER_EMAIL=your_email@example.com
    DJANGO_SUPERUSER_PASSWORD=your_secure_password
@@ -57,23 +51,29 @@ Before you begin, ensure the following software is installed on your system:
    CVAT_PROJ=default
    ```
 
-   iii. [warning] The container versions and fiftyOne environment variables are also stored in the .env file. Changing these may result in unexpected behavior.
+   iii. **Warning**: The container versions and FiftyOne environment variables are also stored in the .env file. Changing these may result in unexpected behavior.
 
-## Using the Toolkit
+## Starting / Stopping CCVT
 
-Once the repository is set up and the `.env` file is updated, build and start the full toolkit with the following command from the base directory:
+Once the repository is set up and the `.env` file is updated, build/start and stop the full toolkit with the following command from the base directory:
 
 ```bash
-docker compose --profile full up -d
+docker compose --profile full up -d # Start the full suite of CCVT apps
+
+docker compose --profile full down # Stop the full suite of CCVT apps
 ```
 
-The first time this command is run it will build the container that hosts the fiftyOne app and the jupyter server. If you'd like to rebuild the container later, you can use the "--build command". These two services are coupled because some features of fiftyOne must be used in code.
+Running this command the first time will build the containers that hosts the FiftyOne app with the jupyter server, CVAT and its dependencies, and MLFlow. If you'd like to rebuild the containers later, you can add the `--build` flag in the startup command.
 
 If you only want to use the Fiftyone app with it's companion jupyter server, but not CVAT and MLFlow, simply take out the `--profile` flag:
 
 ```bash
-docker compose up -d
+docker compose up -d # Start only the Fiftyone-Jupyter container
+
+docker compose down # Stop only the Fiftyone-Jupyter container
 ```
+
+Note that the `--profile` flag used when running `compose up` must be matched for the `compose down` command to ensure that all services are terminated successfully.
 
 ---
 
@@ -86,22 +86,6 @@ After starting the toolkit, you can access the following applications on your lo
 - **CVAT Annotation Tool**: Accessible at `http://localhost:8080`
 - **CVAT Nuclio Dashboard**: Accessible at `http://localhost:8070`
 - **MLFlow Dashboard**: Accessible at `http://localhost:5000`
-
----
-
-### Stopping the Toolkit
-
-Stop the toolkit using the command below. Stopping via docker desktop can be unpredictable.
-
-```bash
-docker compose --profile full down
-```
-
-If you started the service without the `--profile` flag, match the flag in the `down` command as well:
-
-```bash
-docker compose down
-```
 
 ---
 
@@ -212,3 +196,21 @@ The FiftyOne instance on CCVT comes with a suite of pre-installed custom plugins
 - Clustering Algorithms
 
 Checkout the [wiki page](https://web.git.mil/ai2c/robotics-and-autonomous-systems/tactical-machine-learning/CCVT/-/wikis/home/Fiftyone_Plugins_Guide) for more details.
+
+## Contributing
+
+Check out the [developer workflow guide](https://web.git.mil/ai2c/robotics-and-autonomous-systems/tactical-machine-learning/CCVT/-/wikis/home/Repository_Workflow_Guide) if you are interested in contributing!
+
+We invite contributions to improve this toolkit and to collectively develop better base models that can serve as a stronger starting point for all our efforts. Together, we can build a more robust community resource for advancing computer vision.
+
+## Licensing
+
+CCVT is provided as-is, without any warranty or guarantee. While the toolkit integrates and facilitates the use of powerful open-source tools, users should validate it for their own requirements and use it at their own risk.  
+
+All included components—**FiftyOne**, **CVAT**, and **MLflow**—retain their original licenses. Please review their respective licenses to ensure compliance:
+
+- [FiftyOne License](https://github.com/voxel51/fiftyone/blob/main/LICENSE)  
+- [CVAT License](https://github.com/openvinotoolkit/cvat/blob/develop/LICENSE)  
+- [MLflow License](https://github.com/mlflow/mlflow/blob/master/LICENSE)  
+
+By using this toolkit, you acknowledge and agree to the terms of these licenses.  
