@@ -90,7 +90,7 @@ Note that the `--profile` flag used when running `compose up` must be matched fo
 
 ---
 
-### Localhost Ports for Applications
+### 3.1 Localhost Ports for Applications
 
 After starting the toolkit, you can access the following applications on your local machine:
 
@@ -102,7 +102,7 @@ After starting the toolkit, you can access the following applications on your lo
 
 ---
 
-### Workflow
+### 3.2 Workflow
 
 **The basic workflow of CCVT is shown below. Checkout the [New User Guide](shared/recipes/data_processing.ipynb) notebook for a tutorial of the workflow.**
 
@@ -117,11 +117,51 @@ After starting the toolkit, you can access the following applications on your lo
 9. Evaluate new model to ensure improved performance.
 10. Export and redeploy new model.
 
+## 4. Advanced Features
+
+### 4.1. CVAT AI features
+
+You must deploy a model as a `nuclio` function in order for CVAT to use it. Examples for several model types are located in the serverless directory. These models can be run on cpu or GPU but note that GPU setups are more resource intesive and may require additional configuration of your system to support. Please refer to the [CVAT documentation](https://docs.cvat.ai/docs/administration/advanced/installation_automatic_annotation/) for addtional info.
+
+#### Prereqs
+
+**IMPORTANT:** In order to run the `nuclio` serverless functions, your machine must have the Nuclio CLI `nuctl` along with other NVIDIA dependencies such as `nvidia-driver`, `nvidia-container-toolkit`, and `nvidia-cuda-toolkit` installed. You can install them using the `ubuntu-setup.sh` script with the `--mode=full` flag. You can alternatively use the deployment helper scripts in the [CVAT docs](https://docs.cvat.ai/docs/administration/advanced/installation_automatic_annotation/).
+
+```bash
+./ubuntu-setup.sh --mode=full
+```
+
+Then, start up CCVT as you would normally.
+
+```bash
+# start CCVT with the CVAT AI Feature containers
+docker compose --profile full up -d
+
+#Stop CCVT with the CVAT AI Feature containers
+docker compose --profile full down
+```
+
+Now, you can deploy specific vision models to act as AI tools with the commands below. The recommended tools to get you started are `pytorch/dschoerk/transt` and `pytorch/facebookresearch/sam`:
+
+```bash
+# navigate to CVAT serverless directory
+cd components/serverless
+
+# make the provided deployment scripts executable
+chmod +x deploy_cpu.sh deploy_gpu.sh
+
+# deploy a function to cpu or gpu. Note that the path structure is important for the scripts in the form of {model-type}/{author}/{model}.
+./deploy_cpu.sh pytorch/dschoerk/transt pytorch/facebookresearch/sam
+./deploy_gpu.sh pytorch/dschoerk/transt pytorch/facebookresearch/sam
+
+# (Optional) deploy all all available functions to cpu or gpu
+./deploy_cpu.sh 
+./deploy_gpu.sh 
+```
+
 ---
 
-## 4. Advanced CVAT Features
-
-### Expose CVAT to LAN for Collaborative Labelling
+### 4.2 Multiplayer Mode: Expose CVAT to LAN for Collaborative Labelling
 
 CCVT also supports a collaborative setup where other users can access a host's CCVT instance via the host's public IP. Set the environment variable `CVAT_HOST` to you host machine's ip address to expose the service at `http://{host_public_ip}:8080`. Note that this will prevent you from accessing the application from the localhost url.
 > **IMPORTANT:** Multiplayer version should ONLY be used in a secure, private network where unauthorized parties do not have access.
@@ -140,8 +180,8 @@ $env:CVAT_HOST = (Get-NetIPAddress -AddressFamily IPv4 | `
     Select-Object -First 1); Write-Output $env:CVAT_HOST
 
 # Start and stop the containers as normal.
-docker compose up -d
-docker compose down
+docker compose --profile full up -d
+docker compose --profile full down
 
 ## To disable LAN access, delete the CVAT_HOST environment variable and restart the containers.
 # LINUX/WSL
@@ -151,64 +191,17 @@ Remove-Item Env:CVAT_HOST
 
 ```
 
-### CVAT AI features
+---
 
-You must deploy a model as a nuclio function in order for CVAT to use it. Examples for several model types are located in the serverless directory. These models can be run on cpu or GPU but note that GPU setups are more resource intesive and may require additional configuration of your system to support. Please refer to the [CVAT documentation](https://docs.cvat.ai/docs/administration/advanced/installation_automatic_annotation/) for addtional info.
+### 4.3 FiftyOne Custom Plugins
 
-#### Prereqs
-
-**IMPORTANT:** In order to run the `nuclio` serverless functions, your machine must have the Nuclio CLI `nuctl` as well as `nvidia-container-toolkit` along with other NVIDIA dependencies such as `nvidia-driver` and `cuda-toolkit` installed. You can install them using the `ubuntu-setup.sh` script (which also includes a fresh `docker` installation with the assumption that the installation is on a clean instance).You can alternatively use the provided deployment helper scripts as outlined in the [CVAT docs](https://docs.cvat.ai/docs/administration/advanced/installation_automatic_annotation/).:
-
-```bash
-./ubuntu-setup.sh
-```
-
-After the script completes running, you should be able to run the following command with the same version:
-
-```bash
-nuctl version
-Client version:
-"Label: 1.13.8, Git commit: 8fd12af2f058bad7fe9a69ad6c2d7ce7c3dce25d, OS: linux, Arch: amd64, Go version: go1.21.7"
-```
-
-Now, you can start up CCVT as you would normally.
-
-```bash
-# start CCVT with the CVAT AI Feature containers
-docker compose --profile full up -d
-
-#Stop CCVT with the CVAT AI Feature containers
-docker compose --profile full down
-```
-
-Now, you can deploy specific vision models to act as AI tools with the commands below. The recommended tools to get you started are `pytorch/dschoerk/transt` and `pytorch/facebookresearch/sam`:
-
-```bash
-### Example on how to deploy functions to CVAT. 
-# navigate to CVAT serverless directory
-cd components/serverless
-
-# make the provided deployment scripts executable
-chmod +x deploy_cpu.sh deploy_gpu.sh
-
-# deploy a function to cpu or gpu. Note that the path structure is important for the scripts in the form of {model-type}/{author}/{model}.
-./deploy_cpu.sh pytorch/dschoerk/transt pytorch/facebookresearch/sam
-./deploy_gpu.sh pytorch/dschoerk/transt pytorch/facebookresearch/sam
-
-# (Optional) deploy all all available functions to cpu or gpu
-./deploy_cpu.sh 
-./deploy_gpu.sh 
-```
-
-### FiftyOne Custom Plugins
-
-The FiftyOne instance on CCVT comes with a suite of pre-installed custom plugins that add powerful features that can greatly enhance your workflow such as:
+The FiftyOne app on CCVT comes with a suite of pre-installed custom plugins, adding powerful features that can greatly enhance your workflow such as:
 
 - Image Deduplication
 - Label Attribute Editors
 - Clustering Algorithms
 
-Checkout the [wiki page](https://web.git.mil/ai2c/robotics-and-autonomous-systems/tactical-machine-learning/CCVT/-/wikis/home/Fiftyone_Plugins_Guide) for more details.
+Checkout our [wiki page](https://web.git.mil/ai2c/robotics-and-autonomous-systems/tactical-machine-learning/CCVT/-/wikis/home/Fiftyone_Plugins_Guide) for more details on the plugins.
 
 ## 5. Contributing
 
