@@ -10,7 +10,7 @@ Before you begin, ensure the following software is installed on your system. Ins
 - [**Docker**](https://docs.docker.com/get-docker/): Installing [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) will be the easiest for **Windows** users - it also handles the `Docker Compose` installation implicitly as well. Confirm with the `docker version` command in terminal after installation.
 - [**Docker Compose**](https://docs.docker.com/compose/install/): Confirm with the `docker compose version` command in terminal after installation.
 
-If using Windows, you may use the `windows-setup.ps1` script in Powershell to install the prerequisites above:
+If using Windows, you may use the `windows-setup.ps1` script in Powershell (run as Administrator) to install the prerequisites above. Note that you may have to restart your machine or re-login for the changes to take effect:
 
 ```powershell
 .\windows-setup.ps1
@@ -76,6 +76,14 @@ docker compose --profile full up -d # Start the full suite of CCVT apps
 docker compose --profile full down # Stop the full suite of CCVT apps
 ```
 
+***WARNING***: We assume that the machines have an NVIDIA GPU. If your machine does not have an NVIDIA GPU, you will have to run the container in CPU-only mode:
+
+```bash
+docker compose -f compose.yml -f compose.cpu.yml --profile full up -d # Main Jupyter-51 service is cpu-only
+
+docker compose -f compose.yml -f compose.cpu.yml --profile full down
+```
+
 Running this command the first time will build the containers that hosts the FiftyOne app with the jupyter server, CVAT and its dependencies, and MLFlow. If you'd like to rebuild the containers later, you can add the `--build` flag in the startup command.
 
 If you only want to use the Fiftyone app with it's companion jupyter server, but not CVAT and MLFlow, simply take out the `--profile` flag:
@@ -126,6 +134,8 @@ You must deploy a model as a `nuclio` function in order for CVAT to use it. Exam
 #### Prereqs
 
 **IMPORTANT:** In order to run the `nuclio` serverless functions, your machine must have the Nuclio CLI `nuctl` along with other NVIDIA dependencies such as `nvidia-driver`, `nvidia-container-toolkit`, and `nvidia-cuda-toolkit` installed. You can install them using the `ubuntu-setup.sh` script with the `--mode=full` flag. You can alternatively use the deployment helper scripts in the [CVAT docs](https://docs.cvat.ai/docs/administration/advanced/installation_automatic_annotation/).
+
+***WARNING:*** Windows users are required to use WSL for the AI features due to dependency limitations.
 
 ```bash
 ./ubuntu-setup.sh --mode=full
