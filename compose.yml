@@ -1,13 +1,8 @@
-# Copyright (C) 2018-2022 Intel Corporation
-# Copyright (C) CVAT.ai Corporation
-#
-# SPDX-License-Identifier: MIT
-
 include:
   - compose.cvat.yml
 services:
   cvat_init:
-    profiles: ["full", "cvat"]
+    profiles: [full, cvat]
     build:  
       context: .
       dockerfile: Dockerfile.init
@@ -29,11 +24,7 @@ services:
       python3 cvat_init.py
       "
     volumes:
-      - ./components/init/cvat_init.py:/home/django/cvat_init.py
-      - ./components/init/labels-air.json:/home/django/labels-air.json  # Mount the labels file
-      - ./components/init/labels-land.json:/home/django/labels-land.json  # Mount the labels file
-      - ./components/init/labels-sea.json:/home/django/labels-sea.json  # Mount the labels file
-      - ./components/init/wait-for-it.sh:/home/django/wait-for-it.sh  # Mount the wait-for-it script
+      - ./components/init/:/home/django/  # Mount the init scripts and files
     networks:
       - cvat
     restart: "no"  # One-time service, no need to restart
@@ -92,7 +83,7 @@ services:
     restart: unless-stopped
 
   mlflow:
-    profiles: ["full"]
+    profiles: [full, mlflow]
     image: ghcr.io/mlflow/mlflow:${MLFLOW_VERSION:-v2.21.3} # Official MLflow Docker image
     container_name: mlflow
     volumes:
@@ -118,6 +109,3 @@ volumes:
 
   # Docker volumes for Jupyter-MLFlow Integration
   jupyter_artifacts:
-
-networks:
-  cvat:
