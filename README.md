@@ -104,7 +104,7 @@ After starting the toolkit, you can access the following applications on your lo
 
 ### 3.2 Workflow
 
-**We have a [New User Guide](shared/recipes/data_processing.ipynb) that walks through a simplified workflow on a [dummy dataset](https://web.git.mil/ai2c/robotics-and-autonomous-systems/tactical-machine-learning/CCVT/-/wikis/home/Datasets-for-Experiment). For the full workflow, reference the general steps and other notebooks in the `recipes` directory.**
+**We have a [New User Guide](shared/recipes/new_user_guide.ipynb) that walks through a simplified workflow on a [dummy dataset](https://web.git.mil/ai2c/robotics-and-autonomous-systems/tactical-machine-learning/CCVT/-/wikis/home/Datasets-for-Experiment). For the full workflow, reference the general steps and other notebooks in the `recipes` directory.**
 
 1. Import data into fiftyone.
 2. Evaluate a base model on the uploaded data.
