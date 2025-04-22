@@ -11,10 +11,14 @@ def main():
     password = os.getenv("DJANGO_SUPERUSER_PASSWORD")
     org_name = os.getenv("CVAT_ORG", "")
     proj_name = os.getenv("CVAT_PROJ", "default")
-    label_files = [Path("/home/django/labels-air.json"), Path("/home/django/labels-land.json"), Path("/home/django/labels-sea.json")]
+    label_files = [Path("/home/django/labels/labels.json"),
+                   Path("/home/django/labels/labels-air.json"), 
+                   Path("/home/django/labels/labels-land.json"),
+                   Path("/home/django/labels/labels-sea.json")
+                   ]
 
     print(f"📝 Target ORG name: {org_name}")
-    print(f"📝 Target PROJ name: {proj_name} - creating air, land, and sea projects.")
+    print(f"📝 Target PROJ name: {proj_name} - also creating air, land, and sea projects.")
 
     with make_client(server_url, credentials=(user, password)) as client:
         if org_name:
@@ -45,10 +49,10 @@ def main():
             client.organization_slug = org_slug
 
         print("\n⌛ Checking for projects...")
-        domains = ['air', 'land', 'sea']
+        domains = ['', '-air', '-land', '-sea']
         projects = client.projects.list()
         for idx, domain in enumerate(domains):
-            proj_name_domain = f'{proj_name}-{domain}'
+            proj_name_domain = f'{proj_name}{domain}'
             project = next((p for p in projects if p.name == proj_name_domain), None)
             if not project:
                 print(f"🚧 '{proj_name_domain}' not found, creating it...")

@@ -1,0 +1,530 @@
+[
+    {
+      "name": "car",
+      "type": "rectangle",
+      "color": "#3df53d",
+      "attributes": []
+    },
+    {
+      "name": "pickup_truck",
+      "type": "rectangle",
+      "color": "#27ae60",
+      "attributes": []
+    },
+    {
+      "name": "van",
+      "type": "rectangle",
+      "color": "#239b56",
+      "attributes": []
+    },
+    {
+      "name": "generator",
+      "type": "rectangle",
+      "color": "#BB8FCE",
+      "attributes": []
+    },
+    {
+      "name": "comms_radar_dish",
+      "type": "rectangle",
+      "color": "#AF7AC5",
+      "attributes": []
+    },
+    {
+      "name": "howitzer",
+      "type": "rectangle",
+      "color": "#9B59B6",
+      "attributes": []
+    },
+    {
+      "name": "cargo_trailer",
+      "type": "rectangle",
+      "color": "#F7DC6F",
+      "attributes": []
+    },
+    {
+      "name": "flatbed_trailer",
+      "type": "rectangle",
+      "attributes": []
+    },
+    {
+      "name": "box_trailer",
+      "type": "rectangle",
+      "attributes": []
+    },
+    {
+      "name": "tanker_truck",
+      "type": "rectangle",
+      "color": "#F8C471",
+      "attributes": []
+    },
+    {
+      "name": "cargo_truck",
+      "type": "rectangle",
+      "color": "#F5B041",
+      "attributes": []
+    },
+    {
+      "name": "bus",
+      "type": "rectangle",
+      "attributes": []
+    },
+    {
+      "name": "semi_truck",
+      "type": "rectangle",
+      "color": "#DC7633",
+      "attributes": []
+    },
+    {
+      "name": "light_tactical_vic",
+      "type": "rectangle",
+      "color": "#85C1E9",
+      "attributes": []
+    },
+    {
+      "name": "light_util_vic",
+      "type": "rectangle",
+      "color": "#85C1E9",
+      "attributes": []
+    },
+    {
+      "name": "light_combat_vic",
+      "type": "rectangle",
+      "color": "#5DADE2",
+      "attributes": []
+    },
+    {
+      "name": "wheel_apc",
+      "type": "rectangle",
+      "color": "#3498DB",
+      "attributes": []
+    },
+    {
+      "name": "wheel_ifv",
+      "type": "rectangle",
+      "color": "#2E86C1",
+      "attributes": []
+    },
+    {
+      "name": "wheel_strat_missile_vic",
+      "type": "rectangle",
+      "color": "#2874A6",
+      "attributes": []
+    },
+    {
+      "name": "wheel_tactical_missile_vic",
+      "type": "rectangle",
+      "color": "#1B4F72",
+      "attributes": []
+    },
+    {
+      "name": "wheel_spa",
+      "type": "rectangle",
+      "color": "#2C3E50",
+      "attributes": []
+    },
+    {
+      "name": "track_spa",
+      "type": "rectangle",
+      "color": "#BFC9CA",
+      "attributes": []
+    },
+    {
+      "name": "track_ifv",
+      "type": "rectangle",
+      "color": "#99A3A4",
+      "attributes": []
+    },
+    {
+      "name": "track_apc",
+      "type": "rectangle",
+      "color": "#7F8C8D",
+      "attributes": []
+    },
+    {
+      "name": "track_tank",
+      "type": "rectangle",
+      "attributes": []
+    },
+    {
+      "name": "track_mbt",
+      "type": "rectangle",
+      "color": "#707B7C",
+      "attributes": []
+    },
+    {
+      "name": "track_assault_breach_vic",
+      "type": "rectangle",
+      "color": "#616A6B",
+      "attributes": []
+    },
+    {
+      "name": "track_missile_vic",
+      "type": "rectangle",
+      "color": "#515A5A",
+      "attributes": []
+    },
+    {
+      "name": "launch_bridge_vic",
+      "type": "rectangle",
+      "color": "#424949",
+      "attributes": []
+    },
+    {
+      "name": "track_recovery_vic",
+      "type": "rectangle",
+      "color": "#2E4053",
+      "attributes": []
+    },
+    {
+      "name": "dozer",
+      "type": "rectangle",
+      "color": "#F1C40F",
+      "attributes": []
+    },
+    {
+      "name": "excavator",
+      "type": "rectangle",
+      "color": "#D4AC0D",
+      "attributes": []
+    },
+    {
+      "name": "wheel_civ_vic",
+      "type": "rectangle",
+      "attributes": []
+    },
+    {
+      "name": "towed_equipment",
+      "type": "rectangle",
+      "attributes": []
+    },
+    {
+      "name": "wheel_logistic_vic",
+      "type": "rectangle",
+      "attributes": []
+    },
+    {
+      "name": "wheel_tactical_vic",
+      "type": "rectangle",
+      "attributes": []
+    },
+    {
+      "name": "wheel_misc",
+      "type": "rectangle",
+      "attributes": []
+    },
+    {
+      "name": "track_misc",
+      "type": "rectangle",
+      "color": "#616A6B",
+      "attributes": []
+    },
+    {
+      "name": "track_combat_vic",
+      "type": "rectangle",
+      "attributes": []
+    },
+    {
+      "name": "track_earthmover",
+      "type": "rectangle",
+      "attributes": []
+    },
+    {
+      "name": "track_util_vic",
+      "type": "rectangle",
+      "attributes": []
+    },
+    {
+      "name": "person",
+      "type": "rectangle",
+      "color": "#E74C3C",
+      "attributes": []
+    },
+    {
+        "name": "bomber_aircraft",
+        "type": "rectangle",
+        "color": "#3df53d",
+        "attributes": []
+      },
+      {
+        "name": "fueler_aircraft",
+        "type": "rectangle",
+        "color": "#2ecc71",
+        "attributes": []
+      },
+      {
+        "name": "transport_aircraft",
+        "type": "rectangle",
+        "color": "#27ae60",
+        "attributes": []
+      },
+      {
+        "name": "commercial_airliner",
+        "type": "rectangle",
+        "color": "#239b56",
+        "attributes": []
+      },
+      {
+        "name": "light_util_aircraft",
+        "type": "rectangle",
+        "color": "#BB8FCE",
+        "attributes": []
+      },
+      {
+        "name": "fighter_aircraft",
+        "type": "rectangle",
+        "color": "#AF7AC5",
+        "attributes": []
+      },
+      {
+        "name": "fix_wing_uas",
+        "type": "rectangle",
+        "color": "#9B59B6",
+        "attributes": []
+      },
+      {
+        "name": "mil_atk_helicopter",
+        "type": "rectangle",
+        "color": "#F7DC6F",
+        "attributes": []
+      },
+      {
+        "name": "mil_util_helicopter",
+        "type": "rectangle",
+        "color": "#F8C471",
+        "attributes": []
+      },
+      {
+        "name": "civ_helicopter",
+        "type": "rectangle",
+        "color": "#F5B041",
+        "attributes": []
+      },
+      {
+        "name": "quadcopter",
+        "type": "rectangle",
+        "color": "#DC7633",
+        "attributes": []
+      },
+      {
+        "name": "multicopter",
+        "type": "rectangle",
+        "color": "#85C1E9",
+        "attributes": []
+      },
+      {
+        "name": "large_fix_wing_aircraft",
+        "type": "rectangle",
+        "color": "#5DADE2",
+        "attributes": []
+      },
+      {
+        "name": "small_fix_wing_aircraft",
+        "type": "rectangle",
+        "color": "#3498DB",
+        "attributes": []
+      },
+      {
+        "name": "helicopter",
+        "type": "rectangle",
+        "color": "#2E86C1",
+        "attributes": []
+      },
+      {
+        "name": "rotary_wing_uas",
+        "type": "rectangle",
+        "color": "#2874A6",
+        "attributes": []
+      },
+      {
+        "name": "fixed_wing_aircraft",
+        "type": "rectangle",
+        "attributes": []
+      },
+      {
+        "name": "rotary_wing_aircraft",
+        "type": "rectangle",
+        "attributes": []
+      },
+      {
+        "name": "aircraft_misc",
+        "type": "rectangle",
+        "attributes": []
+      },
+      {
+        "name": "destroyer",
+        "type": "rectangle",
+        "color": "#3df53d",
+        "attributes": []
+      },
+      {
+        "name": "cruiser",
+        "type": "rectangle",
+        "color": "#2ecc71",
+        "attributes": []
+      },
+      {
+        "name": "frigate",
+        "type": "rectangle",
+        "color": "#27ae60",
+        "attributes": []
+      },
+      {
+        "name": "corvette",
+        "type": "rectangle",
+        "color": "#239b56",
+        "attributes": []
+      },
+      {
+        "name": "fast_atk_craft",
+        "type": "rectangle",
+        "color": "#BB8FCE",
+        "attributes": []
+      },
+      {
+        "name": "atk_sub",
+        "type": "rectangle",
+        "color": "#AF7AC5",
+        "attributes": []
+      },
+      {
+        "name": "narco_sub",
+        "type": "rectangle",
+        "color": "#9B59B6",
+        "attributes": []
+      },
+      {
+        "name": "ballistic_missile_sub",
+        "type": "rectangle",
+        "color": "#F7DC6F",
+        "attributes": []
+      },
+      {
+        "name": "logistics_vessel",
+        "type": "rectangle",
+        "color": "#F8C471",
+        "attributes": []
+      },
+      {
+        "name": "intel_vessel",
+        "type": "rectangle",
+        "color": "#F5B041",
+        "attributes": []
+      },
+      {
+        "name": "medical_vessel",
+        "type": "rectangle",
+        "color": "#DC7633",
+        "attributes": []
+      },
+      {
+        "name": "aircraft_carrier",
+        "type": "rectangle",
+        "color": "#85C1E9",
+        "attributes": []
+      },
+      {
+        "name": "landing_craft",
+        "type": "rectangle",
+        "color": "#5DADE2",
+        "attributes": []
+      },
+      {
+        "name": "dock_landing_ship",
+        "type": "rectangle",
+        "color": "#3498DB",
+        "attributes": []
+      },
+      {
+        "name": "tanker_ship",
+        "type": "rectangle",
+        "color": "#2E86C1",
+        "attributes": []
+      },
+      {
+        "name": "bulk_cargo_ship",
+        "type": "rectangle",
+        "color": "#2874A6",
+        "attributes": []
+      },
+      {
+        "name": "container_ship",
+        "type": "rectangle",
+        "color": "#1B4F72",
+        "attributes": []
+      },
+      {
+        "name": "trawler",
+        "type": "rectangle",
+        "color": "#2C3E50",
+        "attributes": []
+      },
+      {
+        "name": "factory_ship",
+        "type": "rectangle",
+        "color": "#BFC9CA",
+        "attributes": []
+      },
+      {
+        "name": "seiner",
+        "type": "rectangle",
+        "color": "#99A3A4",
+        "attributes": []
+      },
+      {
+        "name": "surface_combatant",
+        "type": "rectangle",
+        "color": "#7F8C8D",
+        "attributes": []
+      },
+      {
+        "name": "submarine",
+        "type": "rectangle",
+        "color": "#707B7C",
+        "attributes": []
+      },
+      {
+        "name": "aux_vessel",
+        "type": "rectangle",
+        "color": "#616A6B",
+        "attributes": []
+      },
+      {
+        "name": "amph_warfare_vessel",
+        "type": "rectangle",
+        "color": "#515A5A",
+        "attributes": []
+      },
+      {
+        "name": "passenger_ship",
+        "type": "rectangle",
+        "color": "#424949",
+        "attributes": []
+      },
+      {
+        "name": "cargo_ship",
+        "type": "rectangle",
+        "color": "#2E4053",
+        "attributes": []
+      },
+      {
+        "name": "fishing_vessel",
+        "type": "rectangle",
+        "color": "#F1C40F",
+        "attributes": []
+      },
+      {
+        "name": "naval_vessel",
+        "type": "rectangle",
+        "attributes": []
+      },
+      {
+        "name": "commercial_vessel",
+        "type": "rectangle",
+        "attributes": []
+      },
+      {
+        "name": "watercraft_misc",
+        "type": "rectangle",
+        "attributes": []
+      }
+  ]
