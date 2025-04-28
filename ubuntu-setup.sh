@@ -1,6 +1,6 @@
 #!/bin/bash
 
-MODE="base"
+MODE="full"
 for arg in "$@"; do # Parse arguments for mode
     case $arg in
         --mode=*)
@@ -10,13 +10,18 @@ for arg in "$@"; do # Parse arguments for mode
     esac
 done
 
-echo "▶️ Beginning environment setup for CCVT installation. Mode=$MODE"
-echo "⌛ Checking for existing CCVT dependencies..."
+echo "▶️ Beginning environment setup for CCVT installation..."
 if [[ "$MODE" == "base" ]]; then
+  echo "You have selected the base mode. This will install only the essential dependencies."
   echo "🔍 Looking for: Git, Docker + exts"
-else
+elif [[ "$MODE" == "full" ]]; then
+  echo "You have selected the full (default) mode. This will install all dependencies including GPU support."
   echo "🔍 Looking for: Git, Docker + exts, Nuclio CLI, NVIDIA Drivers, CUDA Toolkit, NVIDIA Container Toolkit"
+else
+  echo "❌ Invalid mode selected. Please use --mode=base or --mode=full."
+  exit 1
 fi
+echo "⌛ Checking for existing CCVT dependencies..."
 echo ""
 
 if ! command -v git &> /dev/null; then
@@ -127,4 +132,5 @@ if [[ "$MODE" == "full" ]]; then
     echo "✅ NVIDIA Container Toolkit is already installed."
   fi
 fi
+echo ""
 echo "🎉 All CCVT \"$MODE\" dependencies have been installed/verified! Ending install script now."
