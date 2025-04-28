@@ -19,12 +19,12 @@ services:
       - DJANGO_SUPERUSER_PASSWORD=${DJANGO_SUPERUSER_PASSWORD}
     entrypoint: >
       /bin/sh -c "
-      /home/django/wait-for-it.sh cvat_server:8080 --timeout=60 --strict &&
+      /home/django/cvat_init/wait-for-it.sh cvat_server:8080 --timeout=60 --strict &&
       python3 manage.py createsuperuser --noinput || echo 'Superuser already exists' &&
-      python3 cvat_init.py
+      python3 cvat_init/cvat_init.py
       "
     volumes:
-      - ./components/init/:/home/django/  # Mount the init scripts and files
+      - ./components/init/:/home/django/cvat_init  # Mount the init scripts and files
     networks:
       - cvat
     restart: "no"  # One-time service, no need to restart
