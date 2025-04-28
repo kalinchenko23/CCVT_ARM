@@ -11,10 +11,10 @@ def main():
     password = os.getenv("DJANGO_SUPERUSER_PASSWORD")
     org_name = os.getenv("CVAT_ORG", "")
     proj_name = os.getenv("CVAT_PROJ", "default")
-    label_files = [Path("/home/django/labels/labels.json"),
-                   Path("/home/django/labels/labels-air.json"), 
-                   Path("/home/django/labels/labels-land.json"),
-                   Path("/home/django/labels/labels-sea.json")
+    label_files = [Path("/home/django/cvat_init/labels/labels.json"),
+                   Path("/home/django/cvat_init/labels/labels-air.json"), 
+                   Path("/home/django/cvat_init/labels/labels-land.json"),
+                   Path("/home/django/cvat_init/labels/labels-sea.json")
                    ]
 
     print(f"📝 Target ORG name: {org_name}")
