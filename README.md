@@ -84,9 +84,7 @@ docker compose -f compose.yml -f compose.cpu.yml --profile full up -d # Main Jup
 docker compose -f compose.yml -f compose.cpu.yml --profile full down
 ```
 
-Running this command the first time will build the containers that host the FiftyOne app with the jupyter server, CVAT and its dependencies, and MLFlow. If you'd like to rebuild the containers later, you can add the `--build` flag in the startup command.
-
-Note that building the containters that host the FiftyOne app can take several minutes.
+Running this command the first time will build the containers that hosts the FiftyOne app with the jupyter server, CVAT and its dependencies, and MLFlow. If you'd like to rebuild the containers later, you can add the `--build` flag in the startup command.
 
 If you only want to use the Fiftyone app with it's companion jupyter server, but not CVAT and MLFlow, simply take out the `--profile` flag:
 
