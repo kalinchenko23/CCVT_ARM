@@ -1,0 +1,179 @@
+[
+  {
+    "name": "destroyer",
+    "type": "rectangle",
+    "color": "#3df53d",
+    "attributes": []
+  },
+  {
+    "name": "cruiser",
+    "type": "rectangle",
+    "color": "#2ecc71",
+    "attributes": []
+  },
+  {
+    "name": "frigate",
+    "type": "rectangle",
+    "color": "#27ae60",
+    "attributes": []
+  },
+  {
+    "name": "corvette",
+    "type": "rectangle",
+    "color": "#239b56",
+    "attributes": []
+  },
+  {
+    "name": "fast_atk_craft",
+    "type": "rectangle",
+    "color": "#BB8FCE",
+    "attributes": []
+  },
+  {
+    "name": "atk_sub",
+    "type": "rectangle",
+    "color": "#AF7AC5",
+    "attributes": []
+  },
+  {
+    "name": "narco_sub",
+    "type": "rectangle",
+    "color": "#9B59B6",
+    "attributes": []
+  },
+  {
+    "name": "ballistic_missile_sub",
+    "type": "rectangle",
+    "color": "#F7DC6F",
+    "attributes": []
+  },
+  {
+    "name": "logistics_vessel",
+    "type": "rectangle",
+    "color": "#F8C471",
+    "attributes": []
+  },
+  {
+    "name": "intel_vessel",
+    "type": "rectangle",
+    "color": "#F5B041",
+    "attributes": []
+  },
+  {
+    "name": "medical_vessel",
+    "type": "rectangle",
+    "color": "#DC7633",
+    "attributes": []
+  },
+  {
+    "name": "aircraft_carrier",
+    "type": "rectangle",
+    "color": "#85C1E9",
+    "attributes": []
+  },
+  {
+    "name": "landing_craft",
+    "type": "rectangle",
+    "color": "#5DADE2",
+    "attributes": []
+  },
+  {
+    "name": "dock_landing_ship",
+    "type": "rectangle",
+    "color": "#3498DB",
+    "attributes": []
+  },
+  {
+    "name": "tanker_ship",
+    "type": "rectangle",
+    "color": "#2E86C1",
+    "attributes": []
+  },
+  {
+    "name": "bulk_cargo_ship",
+    "type": "rectangle",
+    "color": "#2874A6",
+    "attributes": []
+  },
+  {
+    "name": "container_ship",
+    "type": "rectangle",
+    "color": "#1B4F72",
+    "attributes": []
+  },
+  {
+    "name": "trawler",
+    "type": "rectangle",
+    "color": "#2C3E50",
+    "attributes": []
+  },
+  {
+    "name": "factory_ship",
+    "type": "rectangle",
+    "color": "#BFC9CA",
+    "attributes": []
+  },
+  {
+    "name": "seiner",
+    "type": "rectangle",
+    "color": "#99A3A4",
+    "attributes": []
+  },
+  {
+    "name": "surface_combatant",
+    "type": "rectangle",
+    "color": "#7F8C8D",
+    "attributes": []
+  },
+  {
+    "name": "submarine",
+    "type": "rectangle",
+    "color": "#707B7C",
+    "attributes": []
+  },
+  {
+    "name": "aux_vessel",
+    "type": "rectangle",
+    "color": "#616A6B",
+    "attributes": []
+  },
+  {
+    "name": "amph_warfare_vessel",
+    "type": "rectangle",
+    "color": "#515A5A",
+    "attributes": []
+  },
+  {
+    "name": "passenger_ship",
+    "type": "rectangle",
+    "color": "#424949",
+    "attributes": []
+  },
+  {
+    "name": "cargo_ship",
+    "type": "rectangle",
+    "color": "#2E4053",
+    "attributes": []
+  },
+  {
+    "name": "fishing_vessel",
+    "type": "rectangle",
+    "color": "#F1C40F",
+    "attributes": []
+  },
+  {
+    "name": "naval_vessel",
+    "type": "rectangle",
+    "attributes": []
+  },
+  {
+    "name": "commercial_vessel",
+    "type": "rectangle",
+    "attributes": []
+  },
+  {
+    "name": "watercraft_misc",
+    "type": "rectangle",
+    "attributes": []
+  }
+]

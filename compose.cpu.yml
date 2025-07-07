@@ -1,0 +1,7 @@
+services:
+  ccvt_jupyter_51:
+    container_name: ccvt_jupyter_51_cpu
+    deploy:
+      resources:
+        reservations:
+          devices: []

@@ -1,0 +1,15 @@
+# Packages verified as most recent @ 15APR2025
+av==14.4.0
+numpy==2.1.1 # Bumped down from 2.2.4 for ultralytics compatibility
+jupyter==1.1.1
+umap-learn==0.5.7
+opencv-python==4.11.0.86
+torch==2.6.0
+torchvision==0.21.0
+scikit-learn==1.6.1
+ultralytics==8.3.108
+mlflow-skinny==2.21.3
+# Leaving in potential integration issues from past versions
+# strawberry-graphql==0.264.0
+# pydantic==2.10.6
+
