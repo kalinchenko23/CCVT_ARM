@@ -10,13 +10,9 @@ Before you begin, ensure the following software is installed on your system. Ins
 - [**Docker**](https://docs.docker.com/get-docker/): Installing [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) will be the easiest for **Windows** users - it also handles the `Docker Compose` installation implicitly as well. Confirm with the `docker version` command in terminal after installation.
 - [**Docker Compose**](https://docs.docker.com/compose/install/): Confirm with the `docker compose version` command in terminal after installation.
 
-If using Windows, you may use the `windows-setup.ps1` script in Powershell (run as Administrator) to install the prerequisites above. Note that you may have to restart your machine or re-login for the changes to take effect:
+If using Windows, the recommended method for using CCVT is through Windows Sub-system Linux (WSL). For details on getting started with WSL, checkout the [official documentation](https://learn.microsoft.com/en-us/windows/wsl/install).
 
-```powershell
-.\windows-setup.ps1
-```
-
-If using Linux / WSL, you may use the `ubuntu-setup.sh` script to install the prerequisites above:
+With Linux / WSL, you may use the `ubuntu-setup.sh` script to install the prerequisites above:
 
 ```bash
 chmod +x ubuntu-setup.sh
@@ -161,8 +157,8 @@ cd components/serverless
 chmod +x deploy_cpu.sh deploy_gpu.sh
 
 # deploy a function to cpu or gpu. Note that the path structure is important for the scripts in the form of {model-type}/{author}/{model}.
-./deploy_cpu.sh pytorch/dschoerk/transt pytorch/facebookresearch/sam
-./deploy_gpu.sh pytorch/dschoerk/transt pytorch/facebookresearch/sam
+./deploy_cpu.sh pytorch/dschoerk/transt && ./deploy_cpu.sh pytorch/facebookresearch/sam
+./deploy_gpu.sh pytorch/dschoerk/transt && ./deploy_gpu.sh pytorch/facebookresearch/sam
 
 # (Optional) deploy all all available functions to cpu or gpu
 ./deploy_cpu.sh 
