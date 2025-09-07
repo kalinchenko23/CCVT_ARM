@@ -16,7 +16,7 @@ spec:
       value: /opt/nuclio/trans-t
 
   build:
-    image: cvat.autoannot.pth.dschoerk.transt:latest-gpu
+    image: cvat.pth.dschoerk.transt:latest-gpu
     baseImage: nvidia/cuda:11.7.1-devel-ubuntu20.04
 
     directives:
@@ -47,7 +47,7 @@ spec:
 
   triggers:
     myHttpTrigger:
-      maxWorkers: 1
+      numWorkers: 1
       kind: 'http'
       workerAvailabilityTimeoutMilliseconds: 10000
       attributes:

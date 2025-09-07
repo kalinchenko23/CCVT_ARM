@@ -1,0 +1,8 @@
+fiftyone:
+  version: ">=0.23.5"
+name: "@reidresize/resize"
+version: "0.0.3"
+description: "resize your images centered around object detections. For example, resize high res images to 640x480 centered around bounding boxes."
+url: "https://web.git.mil/ai2c/robotics-and-autonomous-systems/tactical-machine-learning/CCVT/-/blob/develop/components/__plugins__/@reidresize/resize/fiftyone.yml?ref_type=heads"
+operators:
+  - resize

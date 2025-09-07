@@ -1,10 +1,10 @@
 # Define build-time ARGs before FROM
 # Fix CVAT version to 2.30.0 instead of latest to install matching cvat-sdk
 # Will override to version set in .env
-ARG CVAT_VERSION=v2.30.0 
+ARG CVAT_VERSION=v2.43.0 
 
 # Start with the official CVAT server image
-FROM cvat/server:${CVAT_VERSION:-v2.30.0}
+FROM cvat/server:${CVAT_VERSION:-v2.43.0}
 
 # Switch to root, install packages, then switch back
 USER root
@@ -15,6 +15,6 @@ RUN apt-get update && \
     python3 -m ensurepip --upgrade && \
     python3 -m pip install --upgrade pip && \
     python3 -m pip install --no-cache-dir \
-        cvat-sdk==${CVAT_VERSION:-v2.30.0}
+        cvat-sdk==${CVAT_VERSION:-v2.43.0}
 
 USER django

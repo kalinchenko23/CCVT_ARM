@@ -1,9 +1,8 @@
-venv/
-.env
+*venv
+.env*
 mlflow/
 models/
-shared/datasets/
-shared/db/
-shared/media/
-shared/fiftyone_zoo/
-.ipynb_checkpoints/
+*.pyc
+.ipynb_checkpoints*
+__pycache__
+*.pt
