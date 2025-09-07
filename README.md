@@ -34,7 +34,7 @@ chmod +x ubuntu-setup.sh
 
    You will be prompted to enter credentials. Use your `web.git.mil` personal access token if you already have one - if not, use the credentials below (`username: password`):
 
-   - `experiment: EhVQHWYz4SzNbFg_Rnq5`
+   - `read_only: jx3k2fut99N5fvV31oD3iG86MQp1OjEzcmMK.01.1005sx0he`
 
 2. Update the `.env` file for required CCVT configuration updates.
 
