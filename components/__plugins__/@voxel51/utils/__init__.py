@@ -6,14 +6,18 @@ Utility operators.
 |
 """
 import contextlib
+from datetime import datetime
 import json
 import multiprocessing.dummy
+from packaging.version import Version
 
 from bson import json_util
+import humanize
 
 import eta.core.utils as etau
 
 import fiftyone as fo
+import fiftyone.constants as foc
 import fiftyone.core.fields as fof
 import fiftyone.core.media as fom
 import fiftyone.core.metadata as fomm
@@ -442,7 +446,7 @@ def _dataset_info_inputs(ctx, inputs):
 
     if tab_choice == "APP_CONFIG":
         str_field_choices = types.DropdownView(multiple=True)
-        for field in _get_string_fields(ctx.dataset):
+        for field in _get_sample_fields(ctx.dataset, fo.StringField):
             str_field_choices.add_choice(field, label=field)
 
         inputs.list(
@@ -1070,16 +1074,6 @@ def _parse_app_config(ctx):
     return app_config
 
 
-def _get_string_fields(dataset):
-    str_fields = []
-
-    for path, field in dataset.get_field_schema().items():
-        if isinstance(field, fo.StringField):
-            str_fields.append(path)
-
-    return str_fields
-
-
 class RenameDataset(foo.Operator):
     @property
     def config(self):
@@ -1202,16 +1196,28 @@ def _get_clone_dataset_inputs(ctx, inputs):
         return
 
     target_choices = types.RadioGroup()
+
     target_choices.add_choice(
         "DATASET",
         label="Entire dataset",
         description="Clone the entire dataset",
     )
 
+    # @todo can remove this if we require `fiftyone>=1.6.0`
+    if Version(foc.VERSION) >= Version("1.6.0"):
+        description = (
+            "Clone the dataset (excluding indexes, views, workspaces, and "
+            "runs)"
+        )
+    else:
+        description = (
+            "Clone the dataset (excluding views, workspaces, and runs)"
+        )
+
     target_choices.add_choice(
         "DATASET_VIEW",
         label="Dataset",
-        description="Clone the dataset (excluding views, workspaces, and runs)",
+        description=description,
     )
 
     default_target = "DATASET"
@@ -1479,6 +1485,145 @@ def serialize_view(view):
     return json.loads(json_util.dumps(view._serialize()))
 
 
+class ReloadSavedView(foo.Operator):
+    @property
+    def config(self):
+        return foo.OperatorConfig(
+            name="reload_saved_view",
+            label="Reload saved view",
+            light_icon="/assets/icon-light.svg",
+            dark_icon="/assets/icon-dark.svg",
+            dynamic=True,
+        )
+
+    def resolve_placement(self, ctx):
+        if ctx.view._is_generated and ctx.view.name is not None:
+            return types.Placement(
+                types.Places.SAMPLES_GRID_ACTIONS,
+                types.Button(
+                    label="Reload saved view",
+                    icon="/assets/autorenew.svg",
+                    prompt=True,
+                ),
+            )
+
+    def resolve_input(self, ctx):
+        inputs = types.Object()
+
+        _get_reload_saved_view_inputs(ctx, inputs)
+
+        view = types.View(label="Reload saved view")
+        return types.Property(inputs, view=view)
+
+    def execute(self, ctx):
+        name = ctx.params["name"]
+
+        view = ctx.dataset.load_saved_view(name)
+        view.reload()
+
+        view_doc = ctx.dataset._get_saved_view_doc(name)
+        view_doc.view_stages = [
+            json_util.dumps(s) for s in view._serialize(include_uuids=False)
+        ]
+        # `view_stages` may not have changed so we force `last_modified_at` to
+        # update just in case
+        view_doc.last_modified_at = datetime.utcnow()
+        view_doc.save()
+
+        if ctx.view.name == view.name:
+            ctx.trigger("set_view", params={"name": name})
+            ctx.trigger("reload_dataset")
+
+
+def _get_reload_saved_view_inputs(ctx, inputs):
+    saved_views = _get_generated_saved_views(ctx.dataset)
+
+    if not saved_views:
+        warning = types.Warning(
+            label="This dataset has no saved views that may need reloading"
+        )
+        prop = inputs.view("warning", warning)
+        prop.invalid = True
+        return
+
+    view_choices = types.AutocompleteView()
+    for name in saved_views:
+        view_choices.add_choice(name, label=name)
+
+    if ctx.view.name in saved_views:
+        default = ctx.view.name
+    else:
+        default = None
+
+    inputs.enum(
+        "name",
+        view_choices.values(),
+        default=default,
+        required=True,
+        label="Saved view",
+        description="The name of a saved view to reload",
+        view=view_choices,
+    )
+
+    name = ctx.params.get("name", None)
+    if name not in saved_views:
+        return
+
+    # @todo can remove this if we require `fiftyone>=1.1.0`
+    if not hasattr(ctx.dataset, "_max"):
+        return
+
+    last_modified_at = _none_max(
+        getattr(ctx.dataset, "last_deletion_at", None),
+        ctx.dataset._max("last_modified_at"),
+    )
+    if ctx.dataset._contains_videos(any_slice=True):
+        last_modified_at = _none_max(
+            last_modified_at,
+            ctx.dataset._max("frames.last_modified_at"),
+        )
+
+    view_doc = ctx.dataset._get_saved_view_doc(name)
+
+    if last_modified_at > view_doc.last_modified_at:
+        dt = last_modified_at - view_doc.last_modified_at
+        dt_str = humanize.naturaldelta(dt)
+        view = types.Notice(
+            label=(
+                f"Saved view '{name}' may need to be reloaded.\n\n"
+                f"The dataset was last modified {dt_str} after the view was "
+                "generated."
+            )
+        )
+        inputs.view("notice", view)
+    else:
+        dt = view_doc.last_modified_at - last_modified_at
+        dt_str = humanize.naturaldelta(dt)
+        view = types.Notice(
+            label=(
+                f"Saved view '{name}' is up-to-date.\n\n"
+                f"It was generated {dt_str} after the dataset was last "
+                "modified."
+            )
+        )
+        inputs.view("notice", view)
+
+
+def _get_generated_saved_views(dataset):
+    generated_views = set()
+
+    for view_doc in dataset._doc.saved_views:
+        for stage_str in view_doc.view_stages:
+            if '"_state"' in stage_str:
+                generated_views.add(view_doc.name)
+
+    return sorted(generated_views)
+
+
+def _none_max(*args, default=None):
+    return max((a for a in args if a is not None), default=default)
+
+
 class ComputeMetadata(foo.Operator):
     @property
     def config(self):
@@ -1490,6 +1635,7 @@ class ComputeMetadata(foo.Operator):
             allow_delegated_execution=True,
             allow_immediate_execution=True,
             default_choice_to_delegated=True,
+            allow_distributed_execution=True,
             dynamic=True,
             execute_as_generator=True,
         )
@@ -1556,17 +1702,32 @@ class ComputeMetadata(foo.Operator):
         )
 
     def execute(self, ctx):
-        target = ctx.params.get("target", None)
         overwrite = ctx.params.get("overwrite", False)
         num_workers = ctx.params.get("num_workers", None)
+        skip_failures = ctx.params.get("skip_failures", True)
+        warn_failures = ctx.params.get("warn_failures", True)
 
-        view = _get_target_view(ctx, target)
+        # @todo can remove this if we require `fiftyone>=1.8.0`
+        if Version(foc.VERSION) >= Version("1.8.0"):
+            view = ctx.target_view()
+        else:
+            view = _get_target_view(ctx, ctx.params.get("target", None))
 
         if ctx.delegated:
-            view.compute_metadata(overwrite=overwrite, num_workers=num_workers)
+            view.compute_metadata(
+                overwrite=overwrite,
+                num_workers=num_workers,
+                skip_failures=skip_failures,
+                warn_failures=warn_failures,
+            )
         else:
             for update in _compute_metadata_generator(
-                ctx, view, overwrite=overwrite, num_workers=num_workers
+                ctx,
+                view,
+                overwrite=overwrite,
+                num_workers=num_workers,
+                skip_failures=skip_failures,
+                warn_failures=warn_failures,
             ):
                 yield update
 
@@ -1575,42 +1736,51 @@ class ComputeMetadata(foo.Operator):
 
 
 def _compute_metadata_inputs(ctx, inputs):
-    has_view = ctx.view != ctx.dataset.view()
-    has_selected = bool(ctx.selected)
-    default_target = None
-    if has_view or has_selected:
-        target_choices = types.RadioGroup()
-        target_choices.add_choice(
-            "DATASET",
-            label="Entire dataset",
-            description="Compute metadata for the entire dataset",
+    # @todo can remove this if we require `fiftyone>=1.8.0`
+    if Version(foc.VERSION) >= Version("1.8.0"):
+        target_prop = inputs.view_target(
+            ctx,
+            action_description="Compute metadata for",
+            allow_selected_labels=True,
         )
-
-        if has_view:
+        target = ctx.params.get("target", target_prop.default)
+        target_view = ctx.target_view()
+    else:
+        has_view = ctx.view != ctx.dataset.view()
+        has_selected = bool(ctx.selected)
+        default_target = None
+        if has_view or has_selected:
+            target_choices = types.RadioGroup()
             target_choices.add_choice(
-                "CURRENT_VIEW",
-                label="Current view",
-                description="Compute metadata for the current view",
+                "DATASET",
+                label="Entire dataset",
+                description="Compute metadata for the entire dataset",
             )
-            default_target = "CURRENT_VIEW"
 
-        if has_selected:
-            target_choices.add_choice(
-                "SELECTED_SAMPLES",
-                label="Selected samples",
-                description="Compute metadata for the selected samples",
+            if has_view:
+                target_choices.add_choice(
+                    "CURRENT_VIEW",
+                    label="Current view",
+                    description="Compute metadata for the current view",
+                )
+                default_target = "CURRENT_VIEW"
+
+            if has_selected:
+                target_choices.add_choice(
+                    "SELECTED_SAMPLES",
+                    label="Selected samples",
+                    description="Compute metadata for the selected samples",
+                )
+                default_target = "SELECTED_SAMPLES"
+
+            inputs.enum(
+                "target",
+                target_choices.values(),
+                default=default_target,
+                view=target_choices,
             )
-            default_target = "SELECTED_SAMPLES"
-
-        inputs.enum(
-            "target",
-            target_choices.values(),
-            default=default_target,
-            view=target_choices,
-        )
-
-    target = ctx.params.get("target", default_target)
-    target_view = _get_target_view(ctx, target)
+        target = ctx.params.get("target", default_target)
+        target_view = _get_target_view(ctx, target)
 
     if target == "SELECTED_SAMPLES":
         target_str = "selection"
@@ -1650,6 +1820,25 @@ def _compute_metadata_inputs(ctx, inputs):
         view=types.CheckboxView(),
     )
 
+    inputs.bool(
+        "skip_failures",
+        default=True,
+        label="Skip failures?",
+        description=(
+            "Whether to gracefully continue without raising an error "
+            "if metadata cannot be computed for a sample"
+        ),
+    )
+    inputs.bool(
+        "warn_failures",
+        default=True,
+        label="Warn failures?",
+        description=(
+            "Whether to log a warning if metadata cannot be computed "
+            "for a sample"
+        ),
+    )
+
     if n == 0:
         return
 
@@ -1665,7 +1854,12 @@ def _compute_metadata_inputs(ctx, inputs):
 
 
 def _compute_metadata_generator(
-    ctx, sample_collection, overwrite=False, num_workers=None
+    ctx,
+    sample_collection,
+    overwrite=False,
+    num_workers=None,
+    skip_failures=True,
+    warn_failures=True,
 ):
     # @todo can switch to this if we require `fiftyone>=0.22.2`
     # num_workers = fou.recommend_thread_pool_workers(num_workers)
@@ -1715,6 +1909,22 @@ def _compute_metadata_generator(
                     )
     finally:
         sample_collection.set_values("metadata", values, key_field="id")
+
+    if skip_failures and not warn_failures:
+        return
+
+    num_missing = len(sample_collection.exists("metadata", False)) + 1
+    if num_missing > 0:
+        msg = (
+            "Failed to populate metadata on %d samples. "
+            + 'Use `dataset.exists("metadata", False)` to retrieve them'
+        ) % num_missing
+
+        if skip_failures:
+            yield ctx.ops.notify(msg, variant="warning")
+        else:
+            yield ctx.ops.notify(msg, variant="error")
+            raise ValueError(msg)
 
 
 def _do_compute_metadata(args):
@@ -1936,7 +2146,7 @@ def _generate_thumbnails_inputs(ctx, inputs):
         target_str = "dataset"
 
     field_selector = types.AutocompleteView()
-    for field in _get_fields_with_type(target_view, fo.StringField):
+    for field in _get_sample_fields(target_view, fo.StringField):
         if field == "filepath":
             continue
 
@@ -2061,11 +2271,16 @@ def _generate_thumbnails_inputs(ctx, inputs):
     return True
 
 
-def _get_fields_with_type(view, type):
-    if issubclass(type, fo.Field):
-        return view.get_field_schema(ftype=type).keys()
-
-    return view.get_field_schema(embedded_doc_type=type).keys()
+def _get_sample_fields(sample_collection, field_types):
+    schema = sample_collection.get_field_schema(flat=True)
+    bad_roots = tuple(
+        k + "." for k, v in schema.items() if isinstance(v, fo.ListField)
+    )
+    return [
+        path
+        for path, field in schema.items()
+        if isinstance(field, field_types) and not path.startswith(bad_roots)
+    ]
 
 
 def _parse_path(ctx, key):
@@ -2229,6 +2444,7 @@ def register(p):
     p.register(DeleteDataset)
     p.register(DeleteSamples)
     p.register(ApplySavedView)
+    p.register(ReloadSavedView)
     p.register(ComputeMetadata)
     p.register(GenerateThumbnails)
     p.register(Delegate)
