@@ -1,11 +1,15 @@
 include:
   - compose.cvat.yml
+
 services:
   cvat_init:
     profiles: [full, cvat]
+    platform: linux/amd64  # Add this line
     build:  
       context: .
       dockerfile: Dockerfile.init
+      platforms:  # Add this section
+        - linux/amd64
       tags:
         - cvat_init:${CVAT_VERSION:-v2.43.0}
     depends_on:
@@ -30,9 +34,12 @@ services:
     restart: "no"  # One-time service, no need to restart
 
   ccvt_jupyter_51:
+    platform: linux/amd64  # Add this line
     build:  
       context: .
       dockerfile: Dockerfile
+      platforms:  # Add this section
+        - linux/amd64
       args:
         FIFTYONE_VERSION: ${FIFTYONE_VERSION}
       tags:
@@ -42,10 +49,10 @@ services:
     deploy:
       resources:
         reservations:
-          devices:
-            - driver: nvidia
-              count: 1  # Adjust as needed for the number of GPUs, or use all
-              capabilities: [gpu]
+          devices: []
+            # - driver: nvidia
+            #   count: 1  # Adjust as needed for the number of GPUs, or use all
+            #   capabilities: [gpu]
     ports:
       - 127.0.0.1:5151:5151  # FiftyOne port
       - 127.0.0.1:8888:8888  # Jupyter Notebook port
@@ -87,6 +94,7 @@ services:
 
   mlflow:
     profiles: [full, mlflow]
+    platform: linux/amd64  # Add this line for consistency
     image: ghcr.io/mlflow/mlflow:${MLFLOW_VERSION:-v3.1.1} # Official MLflow Docker image
     container_name: mlflow
     volumes:

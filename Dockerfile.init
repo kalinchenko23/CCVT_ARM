@@ -1,22 +1,35 @@
 # Define build-time ARGs before FROM
-# Fix CVAT version to 2.30.0 instead of latest to install matching cvat-sdk
+# Fix CVAT version to 2.43.0 instead of latest to install matching cvat-sdk
 # Will override to version set in .env
+ARG CVAT_VERSION=v2.43.0
 
-ARG CVAT_VERSION=v2.43.0 
-
-# Start with the official CVAT server image
-FROM cvat/server:${CVAT_VERSION:-v2.43.0}
+# Start with the official CVAT server image - explicitly specify platform
+FROM --platform=linux/amd64 cvat/server:${CVAT_VERSION:-v2.43.0}
 
 # Switch to root, install packages, then switch back
 USER root
 
-RUN apt-get update && \
-    apt-get install -y python3-distutils python3-setuptools python3-pip python3-venv && \
-    rm -rf /var/lib/apt/lists/* && \
+# Set environment to avoid interactive prompts
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Clean package cache and install with retry/fix logic
+RUN set -e && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/* && \
+    apt-get update -o Acquire::Retries=3 --fix-missing && \
+    apt-get install -y --no-install-recommends --fix-broken \
+        python3-distutils \
+        python3-setuptools \
+        python3-pip \
+        python3-venv && \
+    apt-get autoremove -y && \
+    rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/* && \
     python3 -m ensurepip --upgrade && \
     python3 -m pip install --upgrade pip && \
-    python3 -m pip install --no-cache-dir \
+    python3 -m pip install --no-cache-dir --retries 3 \
         cvat-sdk==${CVAT_VERSION:-v2.43.0}
 
+# Reset environment
+ENV DEBIAN_FRONTEND=
 
 USER django
